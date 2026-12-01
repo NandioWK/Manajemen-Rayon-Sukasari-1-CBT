@@ -1,0 +1,29 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.3.4",
+        "alpinejs": "^3.17.5",
+        "concurrently": "^10.0.3",
+        "laravel-vite-plugin": "^3.1",
+        "tailwindcss": "^4.3.4",
+        "vite": "^8.0.0"
+    },
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "chart.js": "^4.6.1",
+        "datatables.net": "^3.1.5",
+        "datatables.net-dt": "^3.1.5",
+        "jquery": "^4.0.0",
+        "lucide": "^1.67.0",
+        "notyf": "^3.10.0",
+        "sweetalert2": "^11.26.25"
+    }
+}

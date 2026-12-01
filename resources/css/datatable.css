@@ -1,0 +1,22 @@
+/* Penyesuaian DataTables agar serasi dengan Tailwind & dark mode */
+.dt-container { font-size: 0.875rem; }
+.dt-container .dt-search input,
+.dt-container .dt-length select {
+    border: 1px solid rgb(203 213 225);
+    border-radius: 0.75rem;
+    padding: 0.4rem 0.75rem;
+    background: transparent;
+    color: inherit;
+}
+.dt-container .dt-search input:focus { outline: 2px solid #1E5AA8; outline-offset: 1px; }
+table.dataTable thead th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: rgb(100 116 139); }
+table.dataTable tbody td { padding: 0.75rem 1rem; }
+table.dataTable tbody tr:hover > * { background: rgb(238 244 251 / 0.6); }
+.dt-container .dt-paging .dt-paging-button.current,
+.dt-container .dt-paging .dt-paging-button.current:hover {
+    background: #0B2E59 !important; color: #fff !important; border-color: #0B2E59 !important; border-radius: 0.5rem;
+}
+.dark table.dataTable tbody tr:hover > * { background: rgb(30 41 59 / 0.6); }
+.dark .dt-container, .dark table.dataTable tbody td { color: rgb(226 232 240); }
+.dark .dt-container .dt-search input, .dark .dt-container .dt-length select { border-color: rgb(71 85 105); }
+.dark .dt-container .dt-paging .dt-paging-button { color: rgb(226 232 240) !important; }
