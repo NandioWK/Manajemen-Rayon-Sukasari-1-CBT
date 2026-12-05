@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// Model transaksi kas masuk/keluar rayon (terhubung ke rayon, siswa pembayar jika masuk, kategori kas, dan pembuat)
 class UangKas extends Model
 {
     use BelongsToRayon;

@@ -58,6 +58,7 @@ enum JabatanPengurus: string
         return match ($this) {
             self::Ketua, self::Wakil => [
                 'pengumuman',
+                'absensi',
                 'siswa.view',
                 'kegiatan',
                 'galeri',
@@ -67,6 +68,7 @@ enum JabatanPengurus: string
             ],
             self::Sekretaris, self::Sekretaris1, self::Sekretaris2 => [
                 'pengumuman',
+                'absensi',
                 'siswa.view',
                 'kegiatan',
                 'galeri',
@@ -88,11 +90,14 @@ enum JabatanPengurus: string
                 'kegiatan',
                 'galeri',
             ],
+            self::KedisiplinanKewargaan => [
+                'pengumuman',
+                'absensi',
+            ],
             self::DutaGizi,
             self::PeerCounselor,
             self::DutaKesehatan,
             self::SeksiKerohanian,
-            self::KedisiplinanKewargaan,
             self::SeksiKewirausahaan => [
                 'pengumuman',
             ],

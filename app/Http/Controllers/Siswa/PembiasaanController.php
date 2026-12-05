@@ -10,8 +10,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller jurnal pembiasaan harian siswa: isi checklist ibadah, literasi, olahraga, dan hitung skor kepatuhan otomatis
 class PembiasaanController extends Controller
 {
+    // Tampilkan form pembiasaan tanggal terpilih (maksimal hari ini) dan riwayat 14 hari terakhir
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -56,6 +58,7 @@ class PembiasaanController extends Controller
         ]);
     }
 
+    // Simpan atau perbarui pembiasaan harian tanggal terpilih (firstOrNew) dan hitung skor kepatuhan 0-100%
     public function store(Request $request): RedirectResponse
     {
         $user = $request->user();

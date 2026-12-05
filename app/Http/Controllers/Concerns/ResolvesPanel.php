@@ -6,17 +6,16 @@ use App\Models\Rayon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-/**
- * Controller bersama (admin/guru/pengurus) membaca "panel" dari nama route: admin.* | guru.* | pengurus.*
- */
+// Trait pembantu untuk controller Shared agar tahu sedang diakses dari panel mana (admin, guru, atau pengurus)
 trait ResolvesPanel
 {
+    // Ambil prefix nama route (contoh: 'admin.siswa.index' -> 'admin') untuk membangun link dan redirect
     protected function panel(): string
     {
         return Str::before((string) request()->route()?->getName(), '.');
     }
 
-    /** Rayon aktif: admin memilih lewat ?rayon_id (default rayon pertama), lainnya rayon sendiri. */
+    // Tentukan ID rayon yang aktif: admin bisa pilih via query ?rayon_id, sedangkan guru/pengurus pakai rayon sendiri
     protected function activeRayonId(Request $request): ?int
     {
         $user = $request->user();

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// Model catatan poin pelanggaran (negatif) dan apresiasi (positif) yang terhubung ke siswa, kategori, dan pencatat
 class PoinKedisiplinan extends Model
 {
     protected $table = 'poin_kedisiplinans';

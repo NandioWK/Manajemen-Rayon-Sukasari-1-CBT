@@ -1,6 +1,6 @@
 {{-- Kartu laporan piket tanpa foto. Variabel: $j (JadwalPiket), $panel, $mode (selesai|ditolak|belum) --}}
 @php $terlambat = $j->is_terlambat; @endphp
-<article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900">
+<article class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900">
     <div class="flex flex-1 flex-col gap-3 p-4">
         <div class="flex items-center gap-3">
             <x-avatar :user="$j->user" size="sm" />

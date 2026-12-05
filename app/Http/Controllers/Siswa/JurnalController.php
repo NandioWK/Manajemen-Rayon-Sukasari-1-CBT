@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller riwayat jurnal bimbingan siswa (hanya menampilkan catatan yang is_private = false)
 class JurnalController extends Controller
 {
     public function index(Request $request): View

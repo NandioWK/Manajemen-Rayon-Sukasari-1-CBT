@@ -13,25 +13,25 @@
         description="Daftar pencapaian akademik, kejuaraan kejuruan/non-akademik, serta sertifikasi kompetensi industri anggota Rayon Sukasari 1 yang telah diverifikasi pembimbing.">
         <x-slot:stats>
             <div class="grid grid-cols-2 gap-4 sm:grid-cols-5" data-stagger>
-                <div class="card-interactive rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+                <div class="card-interactive rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Prestasi</span>
                     <p class="font-display mt-1 text-2xl font-extrabold text-slate-900 dark:text-white" x-data="countUp({{ (int) $stats['total'] }})" x-text="display">{{ $stats['total'] }}</p>
                 </div>
-                <div class="card-interactive rounded-2xl border border-amber-200/80 bg-amber-50/50 p-4 dark:border-amber-950 dark:bg-amber-950/20">
+                <div class="card-interactive rounded-lg border border-amber-200/80 bg-amber-50/50 p-4 dark:border-amber-950 dark:bg-amber-950/20">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Nasional / Int.</span>
                     <p class="font-display mt-1 text-2xl font-extrabold text-amber-700 dark:text-amber-300" x-data="countUp({{ (int) $stats['nasional_up'] }})" x-text="display">{{ $stats['nasional_up'] }}</p>
                 </div>
-                <div class="card-interactive rounded-2xl border border-blue-200/80 bg-blue-50/50 p-4 dark:border-blue-950 dark:bg-blue-950/20">
+                <div class="card-interactive rounded-lg border border-blue-200/80 bg-blue-50/50 p-4 dark:border-blue-950 dark:bg-blue-950/20">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Akademik</span>
                     <p class="font-display mt-1 text-2xl font-extrabold text-blue-700 dark:text-blue-300" x-data="countUp({{ (int) $stats['akademik'] }})" x-text="display">{{ $stats['akademik'] }}</p>
                 </div>
-                <div class="card-interactive rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-4 dark:border-emerald-950 dark:bg-emerald-950/20">
+                <div class="card-interactive rounded-lg border border-emerald-200/80 bg-emerald-50/50 p-4 dark:border-emerald-950 dark:bg-emerald-950/20">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Non-Akademik</span>
                     <p class="font-display mt-1 text-2xl font-extrabold text-emerald-700 dark:text-emerald-300" x-data="countUp({{ (int) $stats['non_akademik'] }})" x-text="display">{{ $stats['non_akademik'] }}</p>
                 </div>
-                <div class="col-span-2 sm:col-span-1 card-interactive rounded-2xl border border-indigo-200/80 bg-indigo-50/50 p-4 dark:border-indigo-950 dark:bg-indigo-950/20">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#4C5DF1] dark:text-indigo-300">Lisensi BNSP/Industri</span>
-                    <p class="font-display mt-1 text-2xl font-extrabold text-[#4C5DF1] dark:text-indigo-300" x-data="countUp({{ (int) ($stats['sertifikat'] ?? 0) }})" x-text="display">{{ $stats['sertifikat'] ?? 0 }}</p>
+                <div class="col-span-2 sm:col-span-1 card-interactive rounded-lg border border-indigo-200/80 bg-indigo-50/50 p-4 dark:border-indigo-950 dark:bg-indigo-950/20">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-indigo-300">Lisensi BNSP/Industri</span>
+                    <p class="font-display mt-1 text-2xl font-extrabold text-blue-700 dark:text-indigo-300" x-data="countUp({{ (int) ($stats['sertifikat'] ?? 0) }})" x-text="display">{{ $stats['sertifikat'] ?? 0 }}</p>
                 </div>
             </div>
         </x-slot:stats>
@@ -44,16 +44,16 @@
                 <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF5500]">Hall of Fame</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Hall of Fame</span>
                             <h2 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Siswa Berprestasi &amp; Tersertifikasi</h2>
                         </div>
-                        <a href="{{ route('public.talenta.index') }}" class="text-xs font-bold text-[#4C5DF1] hover:underline">Lihat Semua Talenta &rarr;</a>
+                        <a href="{{ route('public.talenta.index') }}" class="text-xs font-bold text-blue-700 hover:underline">Lihat Semua Talenta &rarr;</a>
                     </div>
 
                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
                         @foreach ($hallOfFame as $rank => $topUser)
                             @php $hasPublicTalenta = $topUser->talenta && $topUser->talenta->is_verified; @endphp
-                            <div class="card-interactive flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs hover:border-amber-400/70 dark:border-slate-800 dark:bg-slate-900">
+                            <div class="card-interactive flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-2xs hover:border-amber-400/70 dark:border-slate-800 dark:bg-slate-900">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <div @class([
                                         'grid size-10 shrink-0 place-items-center rounded-xl font-display text-sm font-black',
@@ -80,7 +80,7 @@
                                 @if ($hasPublicTalenta)
                                     <a href="{{ route('public.talenta.show', $topUser->username) }}"
                                        title="Lihat Portofolio Talenta"
-                                       class="grid size-8 shrink-0 place-items-center rounded-full bg-indigo-50 text-[#4C5DF1] transition hover:bg-[#4C5DF1] hover:text-white dark:bg-indigo-950">
+                                       class="grid size-8 shrink-0 place-items-center rounded-full bg-indigo-50 text-blue-700 transition hover:bg-blue-700 hover:text-white dark:bg-indigo-950">
                                         <i data-lucide="arrow-up-right" class="size-4"></i>
                                     </a>
                                 @endif
@@ -95,7 +95,7 @@
                     {{-- Grafik Prestasi per Tahun & Tingkat --}}
                     @if ($stats['total'] > 0)
                         <div class="grid gap-5 md:grid-cols-2">
-                            <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+                            <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                                 <h2 class="font-display text-sm font-extrabold text-slate-900 dark:text-white">Grafik Prestasi per Tahun</h2>
                                 <p class="text-[11px] text-slate-400">Akademik vs Non-Akademik terverifikasi</p>
                                 <div class="mt-4 h-52">
@@ -103,7 +103,7 @@
                                 </div>
                             </div>
 
-                            <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+                            <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                                 <h2 class="font-display text-sm font-extrabold text-slate-900 dark:text-white">Sebaran Tingkat Lomba</h2>
                                 <p class="text-[11px] text-slate-400">Sekolah hingga Internasional</p>
                                 <div class="mt-4 h-52">
@@ -114,7 +114,7 @@
                     @endif
 
                     {{-- Filter & View Mode --}}
-                    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900 space-y-3">
+                    <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900 space-y-3">
                         <form method="GET" action="{{ route('public.prestasi') }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             <div class="relative">
                                 <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"></i>
@@ -169,7 +169,7 @@
                     </div>
 
                     @if ($prestasis->isEmpty())
-                        <div class="rounded-3xl border border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
+                        <div class="rounded-lg border border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
                             <i data-lucide="award" class="mx-auto size-10 text-slate-300"></i>
                             <h3 class="font-display mt-3 text-base font-bold text-slate-900 dark:text-white">Belum ada prestasi yang sesuai filter</h3>
                             <p class="mt-1 text-xs text-slate-500">Coba reset filter untuk melihat seluruh prestasi terverifikasi.</p>
@@ -197,7 +197,7 @@
                                     ];
                                 @endphp
                                 <div @click="activePrestasi = {{ Js::from($modalItem) }}"
-                                     class="group card-interactive cursor-pointer flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+                                     class="group card-interactive cursor-pointer flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                                     <div>
                                         <div class="flex items-center justify-between gap-2 mb-3">
                                             <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
@@ -209,12 +209,12 @@
                                             </span>
                                         </div>
 
-                                        <h3 class="font-display text-base font-bold text-slate-900 group-hover:text-[#4C5DF1] transition dark:text-white leading-snug">
+                                        <h3 class="font-display text-base font-bold text-slate-900 group-hover:text-blue-700 transition dark:text-white leading-snug">
                                             {{ $p->judul }}
                                         </h3>
 
                                         <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
-                                            <span class="rounded bg-indigo-50 px-2 py-0.5 font-semibold text-[#4C5DF1] dark:bg-indigo-950 dark:text-indigo-300">
+                                            <span class="rounded bg-indigo-50 px-2 py-0.5 font-semibold text-blue-700 dark:bg-indigo-950 dark:text-indigo-300">
                                                 {{ $kategoris[$p->kategori] ?? ucfirst($p->kategori) }}
                                             </span>
                                             <span>· {{ $p->penyelenggara ?? 'Penyelenggara Resmi' }}</span>
@@ -224,7 +224,7 @@
                                     <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs dark:border-slate-800">
                                         <div>
                                             @if ($talentaUrl)
-                                                <a href="{{ $talentaUrl }}" @click.stop class="block font-bold text-[#4C5DF1] hover:underline dark:text-indigo-400">
+                                                <a href="{{ $talentaUrl }}" @click.stop class="block font-bold text-blue-700 hover:underline dark:text-indigo-400">
                                                     {{ $p->user?->name ?? 'Siswa' }} ↗
                                                 </a>
                                             @else
@@ -244,7 +244,7 @@
                         </div>
 
                         {{-- Table View --}}
-                        <div x-show="viewMode === 'table'" x-cloak class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+                        <div x-show="viewMode === 'table'" x-cloak class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left text-xs">
                                     <thead class="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-950">
@@ -267,7 +267,7 @@
                                                     <span class="text-[11px] text-slate-400">{{ $p->user?->rombel?->nama ?? '-' }}</span>
                                                 </td>
                                                 <td class="px-5 py-3.5">
-                                                    <span class="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-[#4C5DF1] dark:bg-indigo-950 dark:text-indigo-300">
+                                                    <span class="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-indigo-950 dark:text-indigo-300">
                                                         {{ $tingkats[$p->tingkat] ?? ucfirst($p->tingkat) }}
                                                     </span>
                                                 </td>
@@ -292,12 +292,12 @@
                                     <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Kompetensi Terverifikasi</span>
                                     <h2 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Sertifikasi BNSP &amp; Lisensi Industri</h2>
                                 </div>
-                                <a href="{{ route('public.talenta.index', ['bersertifikat' => 1]) }}" class="text-xs font-bold text-[#4C5DF1] hover:underline">Filter Talenta Bersertifikat &rarr;</a>
+                                <a href="{{ route('public.talenta.index', ['bersertifikat' => 1]) }}" class="text-xs font-bold text-blue-700 hover:underline">Filter Talenta Bersertifikat &rarr;</a>
                             </div>
 
                             <div class="grid gap-4 sm:grid-cols-2" data-stagger>
                                 @foreach ($sertifikats as $s)
-                                    <div class="card-interactive flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+                                    <div class="card-interactive flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                                         <div>
                                             <div class="flex items-center justify-between gap-2 mb-2">
                                                 <span class="rounded-md px-2 py-0.5 text-[10px] font-bold {{ $s->badgeClass() }}">{{ $s->jenisLabel() }}</span>
@@ -313,7 +313,7 @@
                                                 <span class="block text-[11px] text-slate-400">{{ $s->user?->rombel?->nama ?? '-' }}</span>
                                             </div>
                                             @if ($s->user?->talenta && $s->user->talenta->is_verified)
-                                                <a href="{{ route('public.talenta.show', $s->user->username) }}" class="text-[11px] font-bold text-[#4C5DF1] hover:underline">Profil &rarr;</a>
+                                                <a href="{{ route('public.talenta.show', $s->user->username) }}" class="text-[11px] font-bold text-blue-700 hover:underline">Profil &rarr;</a>
                                             @endif
                                         </div>
                                     </div>
@@ -332,12 +332,12 @@
 
         {{-- Modal Detail Prestasi & Pratinjau Piagam --}}
         <div x-show="activePrestasi" x-cloak
-             class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+             class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 "
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0"
              x-transition:enter-end="opacity-100">
             <div @click.away="activePrestasi = null"
-                 class="relative w-full max-w-xl rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+                 class="relative w-full max-w-xl rounded-lg border border-slate-200 bg-white p-6 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div class="flex items-start justify-between gap-4">
                     <div>
                         <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800" x-text="activePrestasi?.peringkat + ' · ' + activePrestasi?.tingkat"></span>
@@ -348,7 +348,7 @@
                     </button>
                 </div>
 
-                <div class="mt-4 grid grid-cols-2 gap-3 rounded-2xl bg-slate-50 p-4 text-xs dark:bg-slate-800/60">
+                <div class="mt-4 grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-4 text-xs dark:bg-slate-800/60">
                     <div>
                         <span class="text-slate-400 block">Siswa</span>
                         <strong class="text-slate-900 dark:text-white" x-text="activePrestasi?.siswa"></strong>
@@ -362,7 +362,7 @@
                 </div>
 
                 <template x-if="activePrestasi?.sertifikat_url && !activePrestasi?.is_pdf">
-                    <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-950">
+                    <div class="mt-4 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-950">
                         <img :src="activePrestasi?.sertifikat_url" :alt="activePrestasi?.judul" class="max-h-64 w-full object-contain">
                     </div>
                 </template>
@@ -375,7 +375,7 @@
                     </a>
 
                     <a x-show="activePrestasi?.talenta_url" :href="activePrestasi?.talenta_url"
-                       class="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-[#4C5DF1] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-indigo-600">
+                       class="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-indigo-600">
                         <span>Lihat Portofolio Talenta</span>
                         <i data-lucide="arrow-right" class="size-3.5"></i>
                     </a>

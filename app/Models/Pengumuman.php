@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// Model pengumuman rayon (terikat ke rayon via trait BelongsToRayon dan penulis user_id), mendukung pin dan jadwal tayang
 class Pengumuman extends Model
 {
     use BelongsToRayon;

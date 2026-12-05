@@ -11,6 +11,7 @@ use App\Services\PublicPortalService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller Portal Publik Prestasi: hanya menampilkan prestasi & sertifikat yang sudah terverifikasi beserta Hall of Fame dan grafik
 class PrestasiController extends Controller
 {
     public function __construct(private readonly PublicPortalService $portal)

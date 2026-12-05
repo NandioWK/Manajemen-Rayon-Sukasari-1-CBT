@@ -46,7 +46,7 @@
         </form>
 
         {{-- Tab --}}
-        <div class="flex gap-1 overflow-x-auto rounded-2xl bg-slate-200/60 p-1 dark:bg-slate-800" role="tablist">
+        <div class="flex gap-1 overflow-x-auto rounded-lg bg-slate-200/60 p-1 dark:bg-slate-800" role="tablist">
             @foreach ($tabs as $key => $label)
                 <a href="{{ route($panel.'.piket.index', $q(['tab' => $key])) }}" role="tab" aria-selected="{{ $tab === $key ? 'true' : 'false' }}"
                    class="flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition {{ $tab === $key ? 'bg-white text-brand shadow-sm dark:bg-slate-900 dark:text-white' : 'text-slate-500 hover:text-brand' }}">
@@ -59,7 +59,7 @@
         {{-- Isi tab --}}
         @if ($tab === 'hari_ini')
             {{-- Filter Hari Senin-Jumat untuk Rekap Harian --}}
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
                         {{ $isToday ? 'Rekap Hari Ini ('.now()->translatedFormat('l, d F Y').')' : 'Rekap Hari '.$selectedHari }}
@@ -73,7 +73,7 @@
                 <div class="flex flex-wrap gap-1.5">
                     @foreach ($hari as $h)
                         <a href="{{ route($panel.'.piket.index', $q(['tab' => 'hari_ini', 'hari' => $h->value])) }}"
-                           class="rounded-xl px-3 py-1.5 text-xs font-bold transition {{ $selectedHari === $h->value ? 'bg-[#4C5DF1] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300' }}">
+                           class="rounded-xl px-3 py-1.5 text-xs font-bold transition {{ $selectedHari === $h->value ? 'bg-blue-700 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300' }}">
                             {{ $h->value }}{{ $hariIniName === $h->value ? ' (Hari Ini)' : '' }}
                         </a>
                     @endforeach
@@ -92,7 +92,7 @@
 
                 @if ($tidakPiketHari->isEmpty())
                     <div class="p-6 text-center">
-                        <div class="mx-auto mb-2 grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600">
+                        <div class="mx-auto mb-2 grid size-12 place-items-center rounded-lg bg-emerald-50 text-emerald-600">
                             <i data-lucide="check-circle-2" class="size-6"></i>
                         </div>
                         <p class="text-sm font-bold text-slate-800 dark:text-white">Semua petugas piket hari {{ $selectedHari }} sudah melapor!</p>
@@ -227,7 +227,7 @@
             @endphp
             <div class="grid gap-4 md:grid-cols-5" x-data="{{ $jadwalBoardInit }}">
                 @foreach ($hari as $h)
-                    <section class="min-h-48 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-900/50"
+                    <section class="min-h-48 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-900/50"
                              @if ($canMove) @dragover.prevent @drop.prevent="drop($event, '{{ $h->value }}')" @endif>
                         <h3 class="mb-3 flex items-center justify-between font-display text-sm font-bold">{{ $h->value }}
                             <span class="rounded-full bg-white px-2 py-0.5 text-xs dark:bg-slate-800">{{ ($items[$h->value] ?? collect())->count() }}</span></h3>

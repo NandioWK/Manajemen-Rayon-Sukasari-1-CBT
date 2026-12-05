@@ -6,6 +6,7 @@ use App\Enums\JenisPelanggaran;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+// Model master kategori poin pelanggaran/apresiasi beserta bobot poin default-nya
 class KategoriPelanggaran extends Model
 {
     protected $table = 'kategori_pelanggarans';

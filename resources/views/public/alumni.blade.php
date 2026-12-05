@@ -13,20 +13,20 @@
         <x-slot:actions>
             @if (($stats['mentor'] ?? 0) > 0)
                 <a href="{{ route('alumni.index', array_merge($filters, ['mentor' => 1])) }}"
-                   class="btn-shimmer inline-flex shrink-0 items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-xs font-bold text-emerald-800 shadow-2xs transition hover:-translate-y-0.5 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
-                    <i data-lucide="sparkles" class="size-4 text-emerald-600 animate-pulse"></i>
+                   class=" inline-flex shrink-0 items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-xs font-bold text-emerald-800 shadow-2xs transition  hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
+                    <i data-lucide="sparkles" class="size-4 text-emerald-600 "></i>
                     <span>Tersedia {{ $stats['mentor'] }} Alumni Mentor</span>
                 </a>
             @endif
         </x-slot:actions>
         <x-slot:stats>
             <div class="grid gap-4 grid-cols-2 lg:grid-cols-4" data-stagger>
-                <div class="card-interactive rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+                <div class="card-interactive rounded-lg border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/60">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Alumni Terdata</span>
                     <p class="mt-2 font-display text-3xl font-extrabold text-slate-900 dark:text-white" x-data="countUp({{ (int) $stats['total'] }})" x-text="display">{{ $stats['total'] }}</p>
                     <p class="mt-1 text-xs text-slate-500">Lulusan Sukasari 1</p>
                 </div>
-                <div class="card-interactive rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-5 dark:border-emerald-950 dark:bg-emerald-950/20">
+                <div class="card-interactive rounded-lg border border-emerald-200/80 bg-emerald-50/50 p-5 dark:border-emerald-950 dark:bg-emerald-950/20">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Bekerja (Industri)</span>
                     <p class="mt-2 font-display text-3xl font-extrabold text-emerald-700 dark:text-emerald-300">
                         <span x-data="countUp({{ (int) $stats['kerja'] }})" x-text="display">{{ $stats['kerja'] }}</span>
@@ -34,7 +34,7 @@
                     </p>
                     <p class="mt-1 text-xs text-emerald-600/80 dark:text-emerald-400">Profesional di berbagai bidang</p>
                 </div>
-                <div class="card-interactive rounded-2xl border border-blue-200/80 bg-blue-50/50 p-5 dark:border-blue-950 dark:bg-blue-950/20">
+                <div class="card-interactive rounded-lg border border-blue-200/80 bg-blue-50/50 p-5 dark:border-blue-950 dark:bg-blue-950/20">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Pendidikan Tinggi</span>
                     <p class="mt-2 font-display text-3xl font-extrabold text-blue-700 dark:text-blue-300">
                         <span x-data="countUp({{ (int) $stats['kuliah'] }})" x-text="display">{{ $stats['kuliah'] }}</span>
@@ -42,7 +42,7 @@
                     </p>
                     <p class="mt-1 text-xs text-blue-600/80 dark:text-blue-400">Melanjutkan kuliah PTN/PTS</p>
                 </div>
-                <div class="card-interactive rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 dark:border-amber-950 dark:bg-amber-950/20">
+                <div class="card-interactive rounded-lg border border-amber-200/80 bg-amber-50/50 p-5 dark:border-amber-950 dark:bg-amber-950/20">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Wirausaha</span>
                     <p class="mt-2 font-display text-3xl font-extrabold text-amber-700 dark:text-amber-300">
                         <span x-data="countUp({{ (int) $stats['wirausaha'] }})" x-text="display">{{ $stats['wirausaha'] }}</span>
@@ -62,13 +62,13 @@
         @if ($stats['total'] > 0)
             <div class="grid gap-6 lg:grid-cols-12">
                 {{-- Chart Sebaran Status --}}
-                <div class="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+                <div class="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Sebaran Karier Alumni</h2>
                             <p class="text-xs text-slate-400">Proporsi bekerja, kuliah &amp; wirausaha</p>
                         </div>
-                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-[#4C5DF1] dark:bg-indigo-950 dark:text-indigo-300">
+                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-indigo-950 dark:text-indigo-300">
                             {{ $stats['total'] }} Terdata
                         </span>
                     </div>
@@ -78,7 +78,7 @@
                 </div>
 
                 {{-- Peta Sebaran Kota Alumni --}}
-                <div class="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+                <div class="lg:col-span-7 rounded-lg border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Peta Persebaran Kota Alumni</h2>
@@ -86,7 +86,7 @@
                         </div>
                         @if ($filters['kota'])
                             <a href="{{ route('alumni.index', array_filter(array_merge($filters, ['kota' => null]))) }}"
-                               class="text-xs font-bold text-[#4C5DF1] hover:underline">Tampilkan Semua Kota</a>
+                               class="text-xs font-bold text-blue-700 hover:underline">Tampilkan Semua Kota</a>
                         @endif
                     </div>
 
@@ -98,13 +98,13 @@
                                 @php $isCityActive = $filters['kota'] === $ks['kota']; @endphp
                                 <a href="{{ route('alumni.index', array_filter(array_merge($filters, ['kota' => $isCityActive ? null : $ks['kota']]))) }}"
                                    @class([
-                                       'block rounded-2xl border p-3.5 transition',
-                                       'border-[#4C5DF1] bg-indigo-50/70 dark:border-indigo-700 dark:bg-indigo-950/40' => $isCityActive,
+                                       'block rounded-lg border p-3.5 transition',
+                                       'border-blue-700 bg-indigo-50/70 dark:border-indigo-700 dark:bg-indigo-950/40' => $isCityActive,
                                        'border-slate-200/80 bg-slate-50/60 hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-950/60' => ! $isCityActive,
                                    ])>
                                     <div class="flex items-center justify-between text-xs mb-1.5">
                                         <span class="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200">
-                                            <i data-lucide="map-pin" class="size-3.5 text-[#4C5DF1]"></i>
+                                            <i data-lucide="map-pin" class="size-3.5 text-blue-700"></i>
                                             {{ $ks['kota'] }}
                                         </span>
                                         <span class="font-semibold text-slate-600 dark:text-slate-300">
@@ -112,7 +112,7 @@
                                         </span>
                                     </div>
                                     <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                                        <div class="h-full rounded-full bg-[#4C5DF1]" style="width: {{ max($ks['persentase'], 6) }}%"></div>
+                                        <div class="h-full rounded-full bg-blue-700" style="width: {{ max($ks['persentase'], 6) }}%"></div>
                                     </div>
                                 </a>
                             @endforeach
@@ -123,7 +123,7 @@
         @endif
 
         {{-- Search & Filters Card --}}
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900 space-y-3">
+        <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900 space-y-3">
             <form method="GET" action="{{ route('alumni.index') }}" class="space-y-3">
                 @if ($filters['kota'])
                     <input type="hidden" name="kota" value="{{ $filters['kota'] }}">
@@ -193,8 +193,8 @@
         {{-- ALUMNI CARD GRID --}}
         <div>
             @if ($alumnis->isEmpty())
-                <div class="rounded-3xl border border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
-                    <div class="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-slate-800">
+                <div class="rounded-lg border border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
+                    <div class="mx-auto grid size-12 place-items-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800">
                         <i data-lucide="user-x" class="size-6"></i>
                     </div>
                     <h3 class="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">Tidak ada alumni yang sesuai filter</h3>
@@ -228,15 +228,15 @@
                                 'linkedin_url' => $al->normalized_linkedin_url,
                             ];
                         @endphp
-                        <div class="group card-interactive flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+                        <div class="group card-interactive flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                             <div>
                                 <div class="flex items-start justify-between gap-3">
                                     <div class="flex items-center gap-3 min-w-0">
-                                        <div class="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#4C5DF1] to-[#6E80FD] font-display font-extrabold text-sm text-white shadow-2xs">
+                                        <div class="grid size-12 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#4C5DF1] to-[#6E80FD] font-display font-extrabold text-sm text-white shadow-2xs">
                                             {{ $al->initials }}
                                         </div>
                                         <div class="min-w-0">
-                                            <h3 class="font-display truncate font-extrabold text-slate-900 group-hover:text-[#4C5DF1] transition-colors dark:text-white">
+                                            <h3 class="font-display truncate font-extrabold text-slate-900 group-hover:text-blue-700 transition-colors dark:text-white">
                                                 {{ $al->nama }}
                                             </h3>
                                             <p class="text-xs text-slate-500">Lulusan {{ $al->angkatan_lulus }}</p>
@@ -297,7 +297,7 @@
                             <div class="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800 flex items-center justify-between gap-2">
                                 <button type="button"
                                         @click="activeAlumni = {{ Js::from($modalPayload) }}"
-                                        class="inline-flex items-center gap-1 text-[11px] font-bold text-[#4C5DF1] hover:underline dark:text-indigo-400">
+                                        class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:underline dark:text-indigo-400">
                                     <span>Detail Profil</span>
                                     <i data-lucide="arrow-up-right" class="size-3"></i>
                                 </button>
@@ -331,15 +331,15 @@
 
         {{-- MODAL DETAIL PROFIL ALUMNI --}}
         <div x-show="activeAlumni" x-cloak
-             class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+             class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 "
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0"
              x-transition:enter-end="opacity-100">
             <div @click.away="activeAlumni = null"
-                 class="relative w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+                 class="relative w-full max-w-lg rounded-lg border border-slate-200 bg-white p-6 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div class="flex items-start justify-between gap-4">
                     <div class="flex items-center gap-3.5">
-                        <div class="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#4C5DF1] to-[#6E80FD] font-display text-lg font-extrabold text-white"
+                        <div class="grid size-14 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#4C5DF1] to-[#6E80FD] font-display text-lg font-extrabold text-white"
                              x-text="activeAlumni?.initials"></div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
@@ -356,7 +356,7 @@
                     </button>
                 </div>
 
-                <div class="mt-5 space-y-3 rounded-2xl bg-slate-50 p-4 text-xs dark:bg-slate-800/60">
+                <div class="mt-5 space-y-3 rounded-lg bg-slate-50 p-4 text-xs dark:bg-slate-800/60">
                     <div class="flex justify-between gap-3">
                         <span class="text-slate-500">Status Karier</span>
                         <strong class="text-slate-900 dark:text-white" x-text="activeAlumni?.status"></strong>
@@ -375,7 +375,7 @@
                     </div>
                 </div>
 
-                <div x-show="activeAlumni?.is_mentor && activeAlumni?.topik_mentoring" class="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs dark:border-emerald-900 dark:bg-emerald-950/30">
+                <div x-show="activeAlumni?.is_mentor && activeAlumni?.topik_mentoring" class="mt-4 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs dark:border-emerald-900 dark:bg-emerald-950/30">
                     <span class="block font-bold text-emerald-800 dark:text-emerald-300">Topik Mentorship Adik Kelas:</span>
                     <p class="mt-1 text-emerald-700 dark:text-emerald-200" x-text="activeAlumni?.topik_mentoring"></p>
                 </div>
@@ -399,9 +399,9 @@
         </div>
 
         {{-- BKK KEMITRAAN BANNER --}}
-        <div class="rounded-3xl hire-banner-gradient p-8 text-white shadow-lg shadow-indigo-500/20 sm:flex sm:items-center sm:justify-between">
+        <div class="rounded-lg hire-banner-gradient p-8 text-white shadow-lg shadow-indigo-500/20 sm:flex sm:items-center sm:justify-between">
             <div class="max-w-2xl">
-                <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-xs">Bursa Kerja Khusus (BKK) Wikrama</span>
+                <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white ">Bursa Kerja Khusus (BKK) Wikrama</span>
                 <h3 class="mt-3 font-display text-2xl font-black">Tertarik Bermitra atau Merekrut Alumni Sukasari 1?</h3>
                 <p class="mt-2 text-xs sm:text-sm text-indigo-100">
                     Hubungi tim BKK SMK Wikrama Bogor untuk kerja sama perekrutan tenaga kerja lulusan kompeten di bidang IT, Desain Komunikasi Visual, Bisnis Daring, Kuliner, dan Perhotelan.
@@ -410,7 +410,7 @@
             <div class="mt-6 sm:mt-0 sm:shrink-0">
                 <a href="{{ $bkkUrl }}"
                    target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs font-black text-[#4C5DF1] shadow-md transition hover:bg-indigo-50">
+                   class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-xs font-black text-blue-700 shadow-md transition hover:bg-indigo-50">
                     <i data-lucide="message-circle" class="size-4"></i>
                     <span>Hubungi BKK Sekarang</span>
                 </a>

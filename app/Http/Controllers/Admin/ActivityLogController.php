@@ -10,8 +10,10 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
+// Controller audit trail (log aktivitas) khusus Admin untuk memantau siapa melakukan aksi apa dan kapan
 class ActivityLogController extends Controller
 {
+    // Tampilkan ringkasan statistik log dan dropdown filter aksi/user
     public function index(Request $request): View
     {
         $stats = [
@@ -29,6 +31,7 @@ class ActivityLogController extends Controller
         ]);
     }
 
+    // Endpoint JSON DataTables untuk daftar log aktivitas dengan filter aksi, user, dan rentang tanggal
     public function data(Request $request): JsonResponse
     {
         $query = ActivityLog::with('user')

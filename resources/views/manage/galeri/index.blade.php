@@ -40,7 +40,7 @@
             <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
                 @foreach ($fotos as $foto)
                     <div class="group relative aspect-square overflow-hidden rounded-xl border border-slate-100 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
-                        <img src="{{ $foto->url }}" alt="{{ $foto->judul }}" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                        <img src="{{ $foto->url }}" alt="{{ $foto->judul }}" class="size-full object-cover transition duration-300 group-" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-2.5 opacity-0 transition duration-200 group-hover:opacity-100 flex flex-col justify-between">
                             <div class="flex justify-end">
                                 @can('delete', $foto)

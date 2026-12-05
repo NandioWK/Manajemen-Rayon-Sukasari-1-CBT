@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
+// Model catatan audit trail (activity_logs): memakai relasi polimorfik morphTo agar bisa mencatat berbagai jenis model
 class ActivityLog extends Model
 {
     protected $table = 'activity_logs';

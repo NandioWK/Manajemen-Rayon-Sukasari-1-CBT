@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+// Model profil talenta siswa (1-to-1 dengan User): menyimpan keahlian & peluang dalam JSON serta daftar karya portofolio
 class Talenta extends Model
 {
     protected $table = 'talentas';

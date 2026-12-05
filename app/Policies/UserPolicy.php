@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Enums\UserRole;
 use App\Models\User;
 
+// Aturan hak akses User/Anggota: Guru hanya boleh kelola & aktivasi siswa di rayonnya, Pengurus hanya boleh lihat, dan user tidak bisa hapus akun sendiri
 class UserPolicy
 {
     public function viewAny(User $auth): bool

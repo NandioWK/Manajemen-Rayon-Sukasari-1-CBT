@@ -23,7 +23,7 @@
     </x-slot:header>
 
     @if (session('wa_link'))
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-xs dark:border-emerald-900 dark:bg-emerald-950/40">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-xs dark:border-emerald-900 dark:bg-emerald-950/40">
             <span class="font-semibold text-emerald-800 dark:text-emerald-200">Tautan notifikasi WhatsApp untuk orang tua/siswa siap dikirim:</span>
             <a href="{{ session('wa_link') }}" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 font-bold text-white shadow-xs transition hover:bg-emerald-700">

@@ -8,11 +8,12 @@ use Illuminate\Validation\Rule;
 
 class AbsensiStoreRequest extends FormRequest
 {
+    // Hanya Admin, Guru, dan Pengurus berkapabilitas 'absensi' yang boleh menyimpan absensi harian
     public function authorize(): bool
     {
         $u = $this->user();
 
-        return $u->isAdmin() || $u->isGuru() || $u->isPengurus();
+        return $u->isAdmin() || $u->isGuru() || $u->canPengurus('absensi');
     }
 
     public function rules(): array

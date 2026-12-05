@@ -17,12 +17,14 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
+// Controller manajemen & verifikasi prestasi siswa: CRUD prestasi, ubah status verifikasi, dan opsional beri poin apresiasi
 class PrestasiController extends Controller
 {
     use ResolvesPanel;
 
     public function __construct(private readonly PoinService $poinService) {}
 
+    // Tampilkan ringkasan jumlah prestasi (terverifikasi, pending, tingkat nasional) dan tabel DataTables
     public function index(Request $request): View
     {
         $this->authorize('viewAny', Prestasi::class);
@@ -91,6 +93,7 @@ class PrestasiController extends Controller
             ->toJson();
     }
 
+    // Tampilkan form catat prestasi siswa baru oleh Admin/Guru
     public function create(): View
     {
         $this->authorize('create', Prestasi::class);
@@ -111,6 +114,7 @@ class PrestasiController extends Controller
         ]);
     }
 
+    // Simpan data prestasi baru (default langsung verified bila diinput Admin/Guru) beserta file sertifikatnya
     public function store(PrestasiRequest $request): RedirectResponse
     {
         $this->authorize('create', Prestasi::class);
@@ -131,6 +135,7 @@ class PrestasiController extends Controller
             ->with('success', 'Prestasi siswa berhasil dicatat.');
     }
 
+    // Tampilkan form edit data prestasi
     public function edit(Prestasi $prestasi): View
     {
         $this->authorize('update', $prestasi);
@@ -145,6 +150,7 @@ class PrestasiController extends Controller
         ]);
     }
 
+    // Simpan perubahan data prestasi dan file sertifikat baru jika ada
     public function update(PrestasiRequest $request, Prestasi $prestasi): RedirectResponse
     {
         $this->authorize('update', $prestasi);
@@ -162,6 +168,7 @@ class PrestasiController extends Controller
             ->with('success', 'Prestasi siswa berhasil diperbarui.');
     }
 
+    // Verifikasi/tolak pengajuan prestasi siswa; jika disetujui dan opsi beri_poin dicentang, otomatis tambah poin apresiasi (dicegah double)
     public function verify(Request $request, Prestasi $prestasi): RedirectResponse
     {
         $this->authorize('update', $prestasi);
@@ -177,6 +184,7 @@ class PrestasiController extends Controller
         $poinMessage = '';
         if ($beriPoin && $validStatus === StatusVerifikasi::Verified && $prestasi->user) {
             $titlePoin = 'Prestasi: ' . $prestasi->judul;
+            // Cek dulu apakah prestasi ini sudah pernah diberi poin supaya tidak double
             $alreadyAwarded = PoinKedisiplinan::where('user_id', $prestasi->user_id)
                 ->where('title', $titlePoin)
                 ->exists();
@@ -203,6 +211,7 @@ class PrestasiController extends Controller
             ->with('success', "Status verifikasi prestasi {$prestasi->judul} berhasil diubah menjadi {$validStatus->label()}{$poinMessage}.");
     }
 
+    // Hapus data prestasi siswa dari database
     public function destroy(Prestasi $prestasi): RedirectResponse
     {
         $this->authorize('delete', $prestasi);

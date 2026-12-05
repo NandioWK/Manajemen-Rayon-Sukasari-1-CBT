@@ -25,13 +25,13 @@ use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Yajra\DataTables\Facades\DataTables;
 
-/**
- * Manajemen anggota (siswa). Dipakai bersama oleh admin, guru (CRUD penuh) dan pengurus (lihat saja).
- */
+// Controller manajemen data anggota siswa: CRUD penuh untuk Admin & Guru, lihat terbatas untuk Pengurus
+// Juga menangani ekspor Excel/PDF serta impor massal data siswa dari template Excel
 class SiswaController extends Controller
 {
     use ResolvesPanel;
 
+    // Tampilkan halaman daftar siswa lengkap dengan opsi filter rombel, jurusan, dan angkatan
     public function index(Request $request): View
     {
         $this->authorize('viewAny', User::class);
@@ -45,6 +45,7 @@ class SiswaController extends Controller
         ]);
     }
 
+    // Endpoint DataTables daftar siswa (data sensitif seperti poin dan email disembunyikan untuk role pengurus)
     public function data(Request $request): JsonResponse
     {
         $this->authorize('viewAny', User::class);
@@ -86,6 +87,7 @@ class SiswaController extends Controller
             ->toJson();
     }
 
+    // Tampilkan form tambah siswa baru
     public function create(Request $request): View
     {
         $this->authorize('create', User::class);
@@ -93,6 +95,7 @@ class SiswaController extends Controller
         return view('manage.siswa.form', $this->formData($request, new User(['is_active' => true])));
     }
 
+    // Simpan siswa baru: role dipaksa 'siswa', nis disamakan dengan username, dan rayon otomatis disesuaikan
     public function store(SiswaRequest $request): RedirectResponse
     {
         $this->authorize('create', User::class);
@@ -109,6 +112,7 @@ class SiswaController extends Controller
         return redirect()->route($this->panel().'.siswa.show', $siswa)->with('success', "Siswa {$siswa->name} berhasil ditambahkan.");
     }
 
+    // Halaman detail siswa: muat riwayat piket, kas, poin, jurnal, dan prestasi (data sensitif dibatasi hanya untuk Admin & Guru)
     public function show(Request $request, User $siswa): View
     {
         abort_unless($siswa->isSiswa(), 404);
@@ -133,6 +137,7 @@ class SiswaController extends Controller
         ]);
     }
 
+    // Tampilkan form edit biodata siswa
     public function edit(Request $request, User $siswa): View
     {
         abort_unless($siswa->isSiswa(), 404);
@@ -141,6 +146,7 @@ class SiswaController extends Controller
         return view('manage.siswa.form', $this->formData($request, $siswa));
     }
 
+    // Simpan perubahan data siswa (password tidak diubah kalau kosong; guru tidak bisa memindah rayon siswa)
     public function update(SiswaRequest $request, User $siswa): RedirectResponse
     {
         abort_unless($siswa->isSiswa(), 404);
@@ -162,6 +168,7 @@ class SiswaController extends Controller
         return redirect()->route($this->panel().'.siswa.show', $siswa)->with('success', 'Data siswa berhasil diperbarui.');
     }
 
+    // Hapus data siswa secara soft delete agar riwayat absen/kas/poin tetap aman
     public function destroy(User $siswa): RedirectResponse
     {
         abort_unless($siswa->isSiswa(), 404);
@@ -173,9 +180,7 @@ class SiswaController extends Controller
         return redirect()->route($this->panel().'.siswa.index')->with('success', "Siswa {$siswa->name} berhasil dihapus.");
     }
 
-    // ------------------------------------------------------------------
-    // Ekspor & impor
-    // ------------------------------------------------------------------
+    // Ekspor daftar siswa sesuai filter aktif ke file Excel (.xlsx)
     public function export(Request $request): BinaryFileResponse
     {
         $this->authorize('viewAny', User::class);
@@ -185,6 +190,7 @@ class SiswaController extends Controller
         return Excel::download(new SiswaExport($query), 'data-siswa-'.now()->format('Ymd').'.xlsx');
     }
 
+    // Cetak daftar siswa sesuai filter aktif ke file PDF landscape (DomPDF)
     public function pdf(Request $request)
     {
         $this->authorize('viewAny', User::class);
@@ -199,6 +205,7 @@ class SiswaController extends Controller
             ->download('data-siswa-'.now()->format('Ymd').'.pdf');
     }
 
+    // Tampilkan halaman form unggah Excel untuk impor siswa massal
     public function importForm(Request $request): View
     {
         $this->authorize('create', User::class);
@@ -209,6 +216,7 @@ class SiswaController extends Controller
         ]);
     }
 
+    // Proses file Excel siswa memakai SiswaImport, lalu catat jumlah baris yang berhasil diimpor
     public function import(ImportSiswaRequest $request): RedirectResponse
     {
         $this->authorize('create', User::class);
@@ -225,6 +233,7 @@ class SiswaController extends Controller
             ->with('success', "{$import->imported} siswa berhasil diimpor. Password awal: ".config('sukasari.default_password'));
     }
 
+    // Unduh file template Excel kosong sebagai panduan format impor siswa
     public function template(): BinaryFileResponse
     {
         return Excel::download(new SiswaTemplateExport, 'template-impor-siswa.xlsx');

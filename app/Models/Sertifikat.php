@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
+// Model sertifikat keahlian/lisensi siswa (status pending/verified/rejected) yang diverifikasi oleh guru pembimbing
 class Sertifikat extends Model
 {
     use HasFactory;

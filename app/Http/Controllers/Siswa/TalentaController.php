@@ -11,8 +11,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
+// Controller profil talenta & portofolio karya siswa (otomatis dibuat saat pertama kali dibuka)
 class TalentaController extends Controller
 {
+    // Tampilkan halaman edit profil talenta, daftar karya portofolio, dan sertifikat siswa
     public function index(Request $request): View
     {
         $user    = $request->user();
@@ -38,6 +40,7 @@ class TalentaController extends Controller
         ]);
     }
 
+    // Perbarui profil talenta: pecah input keahlian dipisah koma menjadi array JSON, simpan bio dan tautan portofolio
     public function update(Request $request): RedirectResponse
     {
         $user    = $request->user();
@@ -72,6 +75,7 @@ class TalentaController extends Controller
         return back()->with('success', 'Profil talenta & ketersediaan Anda berhasil disimpan.');
     }
 
+    // Tambah item karya portofolio baru (beserta gambar thumbnail opsional) ke profil talenta siswa
     public function storeKarya(Request $request): RedirectResponse
     {
         $user    = $request->user();
@@ -96,6 +100,7 @@ class TalentaController extends Controller
         return back()->with('success', 'Karya portofolio berhasil ditambahkan.');
     }
 
+    // Hapus karya portofolio milik siswa (hanya pemilik atau admin yang boleh menghapus)
     public function destroyKarya(TalentaKarya $karya): RedirectResponse
     {
         $user    = request()->user();

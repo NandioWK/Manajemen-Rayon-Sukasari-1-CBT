@@ -7,9 +7,9 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
+// Controller cetak kartu anggota rayon siswa dalam format PDF dilengkapi QR Code dari NIS/username
 class KartuController extends Controller
 {
-    /** Unduh kartu anggota ber-QR dalam bentuk PDF. */
     public function __invoke(Request $request)
     {
         $user = $request->user()->load('rayon', 'rombel.jurusan');

@@ -11,6 +11,7 @@ use App\Services\PublicPortalService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller Portal Publik Jadwal Piket: menampilkan jadwal piket 5R per minggu/area/hari dan daftar yang belum piket hari ini
 class PiketController extends Controller
 {
     public function __construct(private readonly PublicPortalService $portal)

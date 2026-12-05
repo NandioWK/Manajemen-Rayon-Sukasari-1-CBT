@@ -8,6 +8,7 @@ use App\Services\PublicPortalService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller Portal Publik Struktur Organisasi: tampilkan guru pembimbing dan jajaran pengurus rayon sesuai urutan jabatan & periode
 class StrukturController extends Controller
 {
     public function __construct(private readonly PublicPortalService $portal)

@@ -21,7 +21,7 @@
 
             <div class="grid gap-6 md:grid-cols-2">
                 {{-- Ringkasan status & apa yang sudah dilakukan --}}
-                <div class="flex flex-col justify-between rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                <div class="flex flex-col justify-between rounded-lg border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
                     <div>
                         <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Status &amp; Aktivitas Tercatat</p>
 
@@ -86,7 +86,7 @@
                                         <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                                             <input type="checkbox" name="tugas_selesai[]" value="{{ $tugas }}"
                                                    @checked(in_array($tugas, $selectedTugas, true))
-                                                   class="size-4 rounded border-slate-300 text-[#4C5DF1] focus:ring-[#4C5DF1]">
+                                                   class="size-4 rounded border-slate-300 text-blue-700 focus:ring-[#4C5DF1]">
                                             <span>{{ $tugas }}</span>
                                         </label>
                                     @endforeach
@@ -106,7 +106,7 @@
                             <i data-lucide="circle-check" class="size-5"></i> Piket Anda sudah tercatat selesai. Terima kasih!
                         </p>
                     @elseif (! $ditolak)
-                        <div class="rounded-2xl border border-dashed border-slate-200 p-5 text-center text-sm text-slate-500 dark:border-slate-700">
+                        <div class="rounded-lg border border-dashed border-slate-200 p-5 text-center text-sm text-slate-500 dark:border-slate-700">
                             <i data-lucide="clock" class="mx-auto mb-2 size-6 text-slate-400"></i>
                             <p class="font-medium">Input kegiatan piket dibuka pada hari <strong>{{ $j->day->value }}</strong> ({{ $j->tanggal->translatedFormat('d M Y') }}).</p>
                         </div>

@@ -20,11 +20,10 @@ use App\Http\Controllers\Shared;
 use App\Http\Controllers\Siswa;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Portal Publik Rayon Sukasari 1 (tanpa login)
-|--------------------------------------------------------------------------
-*/
+// Route utama aplikasi Rayon Sukasari 1
+// Alur akses dibagi 4 area: Portal Publik (tanpa login), Autentikasi (guest), Area Login (semua role), dan Panel per Role (admin, guru, siswa, pengurus)
+
+// Portal publik yang bisa dibuka siapa saja tanpa login
 Route::get('/', [LandingController::class, 'index'])->name('home');
 Route::get('struktur', [PublicStrukturController::class, 'index'])->name('public.struktur');
 Route::get('piket', [PublicPiketController::class, 'index'])->name('public.piket');
@@ -35,14 +34,11 @@ Route::get('prestasi', [PublicPrestasiController::class, 'index'])->name('public
 Route::get('talenta', [PublicTalentaController::class, 'index'])->name('public.talenta.index');
 Route::get('talenta/{username}', [PublicTalentaController::class, 'show'])->name('public.talenta.show');
 Route::get('alumni', [PublicAlumniController::class, 'index'])->name('alumni.index');
+// Link tracer study alumni pakai token unik, dibatasi 15 request/menit biar aman dari spam
 Route::get('alumni/tracer/{token}', [PublicAlumniController::class, 'tracerForm'])->name('alumni.tracer.form');
 Route::post('alumni/tracer/{token}', [PublicAlumniController::class, 'tracerUpdate'])->name('alumni.tracer.update')->middleware('throttle:15,1');
 
-/*
-|--------------------------------------------------------------------------
-| Autentikasi (guest)
-|--------------------------------------------------------------------------
-*/
+// Halaman login & registrasi, khusus pengunjung yang belum login (middleware guest)
 Route::middleware('guest')->group(function () {
     Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
@@ -51,15 +47,12 @@ Route::middleware('guest')->group(function () {
     Route::post('register', [RegisteredUserController::class, 'store'])->name('register.store');
 });
 
+// Proses logout, wajib sudah login dulu
 Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
-/*
-|--------------------------------------------------------------------------
-| Kumpulan route bersama (dipakai beberapa panel)
-|--------------------------------------------------------------------------
-*/
+// Closure kumpulan route yang dipakai ulang oleh panel Admin, Guru, dan Pengurus supaya tidak duplikat kode
 
 // Anggota: CRUD penuh (admin, guru)
 $siswaFull = function () {
@@ -228,34 +221,29 @@ $aspirasiManage = function () {
     Route::patch('aspirasi/{aspirasi}', [Shared\AspirasiManageController::class, 'update'])->name('aspirasi.update');
 };
 
-/*
-|--------------------------------------------------------------------------
-| Area terautentikasi (semua role)
-|--------------------------------------------------------------------------
-*/
+// Route umum setelah login, wajib lolos middleware auth dan active (akun sudah diaktivasi)
 Route::middleware(['auth', 'active'])->group(function () {
+    // Redirect otomatis ke dashboard sesuai role masing-masing user
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
+    // Edit profil pribadi & ganti password
     Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
 
+    // Endpoint AJAX untuk lonceng notifikasi di navbar
     Route::prefix('notifikasi')->name('notifikasi.')->group(function () {
         Route::get('unread', [NotifikasiController::class, 'unread'])->name('unread');
         Route::post('read-all', [NotifikasiController::class, 'readAll'])->name('read-all');
         Route::post('{notifikasi}/read', [NotifikasiController::class, 'read'])->name('read');
     });
 
-    // Detail pengumuman: dapat dibuka semua role (otorisasi per rayon via Policy)
+    // Detail pengumuman bisa dibuka semua role, pembatasan rayon dicek di controller/policy
     Route::get('pengumuman/{pengumuman}', [Shared\PengumumanController::class, 'show'])
         ->whereNumber('pengumuman')->name('pengumuman.show');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Admin Rayon
-|--------------------------------------------------------------------------
-*/
+// Panel Admin: akses penuh semua modul, master data, user, log aktivitas, dan backup DB
 Route::middleware(['auth', 'active', 'role:admin'])->prefix('admin')->name('admin.')->group(function () use (
     $siswaFull, $pengumumanManage, $absensiInput, $absensiRekap, $piketManage, $alumniManage,
     $kasManage, $poinManage, $jurnalManage, $kegiatanManage, $galeriManage, $prestasiManage, $talentaManage, $sertifikatManage, $aspirasiManage, $laporanView

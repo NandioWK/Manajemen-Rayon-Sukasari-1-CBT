@@ -5,7 +5,7 @@
         title="Galeri Rayon Sukasari 1"
         description="Momen kebersamaan, kegiatan rutin, aksi kebersihan 5R, serta pencapaian anggota Rayon Sukasari 1 SMK Wikrama Bogor.">
         <x-slot:actions>
-            <div class="card-interactive rounded-2xl border border-slate-200/90 bg-white px-4 py-2.5 text-xs shadow-2xs dark:border-slate-800 dark:bg-slate-950">
+            <div class="card-interactive rounded-lg border border-slate-200/90 bg-white px-4 py-2.5 text-xs shadow-2xs dark:border-slate-800 dark:bg-slate-950">
                 <span class="text-slate-400">Total Dokumentasi:</span>
                 <strong class="ml-1 font-display text-sm text-slate-900 dark:text-white" x-data="countUp({{ (int) $totalMedia }})" x-text="display">{{ $totalMedia }}</strong>
             </div>
@@ -41,7 +41,7 @@
              @keydown.arrow-right.window="next()">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
             {{-- Filter Bar --}}
-            <div class="reveal-on-scroll rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+            <div class="reveal-on-scroll rounded-lg border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                 <form method="GET" action="{{ route('public.galeri') }}" class="grid gap-3 sm:grid-cols-3">
                     <div class="relative">
                         <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"></i>
@@ -76,8 +76,8 @@
 
             {{-- Masonry Grid --}}
             @if ($galeris->isEmpty())
-                <div class="reveal-scale rounded-3xl border border-slate-200 bg-white p-14 text-center dark:border-slate-800 dark:bg-slate-900">
-                    <div class="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800">
+                <div class="reveal-scale rounded-lg border border-slate-200 bg-white p-14 text-center dark:border-slate-800 dark:bg-slate-900">
+                    <div class="mx-auto grid size-12 place-items-center rounded-lg bg-slate-100 text-slate-400 dark:bg-slate-800">
                         <i data-lucide="image-off" class="size-6"></i>
                     </div>
                     <h3 class="font-display mt-4 text-base font-bold text-slate-900 dark:text-white">Belum ada foto dokumentasi</h3>
@@ -86,13 +86,13 @@
             @else
                 <div class="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3" data-stagger>
                     @foreach ($galeris as $idx => $foto)
-                        <div class="break-inside-avoid card-interactive group relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+                        <div class="break-inside-avoid card-interactive group relative overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                             <button type="button" @click="open({{ $idx }})" class="block w-full text-left focus:outline-none">
                                 <div class="relative overflow-hidden bg-slate-100 dark:bg-slate-800">
                                     <img src="{{ $foto->url }}"
                                          alt="{{ $foto->judul }}"
                                          loading="lazy"
-                                         class="w-full object-cover transition duration-500 group-hover:scale-105">
+                                         class="w-full object-cover transition duration-500 group-">
                                     <div class="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                                         <span class="grid size-10 place-items-center rounded-full bg-white/90 text-slate-900 shadow-lg">
                                             <i data-lucide="eye" class="size-4"></i>
@@ -100,7 +100,7 @@
                                     </div>
                                 </div>
                                 <div class="p-4">
-                                    <h3 class="font-display text-sm font-bold text-slate-900 group-hover:text-[#4C5DF1] transition dark:text-white">
+                                    <h3 class="font-display text-sm font-bold text-slate-900 group-hover:text-blue-700 transition dark:text-white">
                                         {{ $foto->judul }}
                                     </h3>
                                     <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
@@ -127,7 +127,7 @@
              x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm">
+             class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 ">
             <button type="button" @click="close()"
                     class="absolute right-5 top-5 grid size-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 hover:rotate-90"
                     aria-label="Tutup lightbox">
@@ -135,7 +135,7 @@
             </button>
 
             <button type="button" x-show="items.length > 1" @click="prev()"
-                    class="absolute left-4 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 hover:scale-110"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 "
                     aria-label="Foto sebelumnya">
                 <i data-lucide="chevron-left" class="size-6"></i>
             </button>
@@ -145,7 +145,7 @@
                  x-transition:enter-start="opacity-0 scale-95"
                  x-transition:enter-end="opacity-100 scale-100"
                  class="max-w-4xl w-full text-center">
-                <img :src="current?.url" :alt="current?.judul" class="mx-auto max-h-[76vh] rounded-2xl object-contain shadow-2xl">
+                <img :src="current?.url" :alt="current?.judul" class="mx-auto max-h-[76vh] rounded-lg object-contain shadow-sm">
                 <div class="mt-4">
                     <h3 class="font-display text-base font-bold text-white" x-text="current?.judul"></h3>
                     <p class="mt-1 text-xs text-slate-300">
@@ -155,7 +155,7 @@
             </div>
 
             <button type="button" x-show="items.length > 1" @click="next()"
-                    class="absolute right-4 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 hover:scale-110"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 "
                     aria-label="Foto berikutnya">
                 <i data-lucide="chevron-right" class="size-6"></i>
             </button>

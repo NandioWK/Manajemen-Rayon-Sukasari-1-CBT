@@ -8,6 +8,7 @@ use App\Models\PoinKedisiplinan;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller riwayat poin siswa: tampilkan daftar apresiasi dan pelanggaran serta total poin saat ini
 class PoinController extends Controller
 {
     public function index(Request $request): View

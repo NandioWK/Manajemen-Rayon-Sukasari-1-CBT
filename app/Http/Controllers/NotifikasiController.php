@@ -6,9 +6,10 @@ use App\Models\Notifikasi;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+// Controller AJAX untuk ikon lonceng notifikasi di navbar
 class NotifikasiController extends Controller
 {
-    /** Dipanggil polling 30 detik oleh lonceng di navbar. */
+    // Ambil jumlah dan 8 notifikasi terbaru yang belum dibaca (dipanggil berkala setiap 30 detik)
     public function unread(Request $request): JsonResponse
     {
         $query = $request->user()->notifikasis()->unread();
@@ -25,6 +26,7 @@ class NotifikasiController extends Controller
         ]);
     }
 
+    // Tandai satu notifikasi milik user sendiri sebagai sudah dibaca
     public function read(Request $request, Notifikasi $notifikasi): JsonResponse
     {
         abort_unless($notifikasi->user_id === $request->user()->id, 403);
@@ -34,6 +36,7 @@ class NotifikasiController extends Controller
         return response()->json(['ok' => true]);
     }
 
+    // Tandai semua notifikasi belum dibaca milik user sebagai sudah dibaca
     public function readAll(Request $request): JsonResponse
     {
         $request->user()->notifikasis()->unread()->update(['read_at' => now()]);

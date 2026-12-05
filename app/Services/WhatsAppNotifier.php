@@ -4,12 +4,10 @@ namespace App\Services;
 
 use App\Models\User;
 
-/**
- * Layanan notifikasi WhatsApp untuk pembinaan/poin orang tua.
- * Siap diarahkan ke gateway API (seperti Fonnte) atau menghasilkan tautan wa.me 1-klik.
- */
+// Service pembuat tautan notifikasi WhatsApp 1-klik ke orang tua saat ada catatan poin kedisiplinan
 class WhatsAppNotifier
 {
+    // Bersihkan nomor HP dari karakter selain angka dan ubah awalan 0 menjadi 62
     public function formatPhone(?string $raw): ?string
     {
         if (! $raw) {
@@ -28,6 +26,7 @@ class WhatsAppNotifier
         return $clean;
     }
 
+    // Susun pesan pemberitahuan poin ke wali murid dan kembalikan URL wa.me siap klik
     public function buildParentNotificationUrl(User $siswa, string $title, int $pointValue, string $description = ''): string
     {
         $phone = $this->formatPhone($siswa->parent_phone ?: $siswa->phone);

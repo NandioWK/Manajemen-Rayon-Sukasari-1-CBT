@@ -54,7 +54,7 @@
     </x-slot:header>
 
     <div x-data="{ tab: window.location.hash.slice(1) || 'profil' }" class="space-y-4">
-        <div class="flex gap-1 overflow-x-auto rounded-2xl bg-slate-200/60 p-1 dark:bg-slate-800" role="tablist">
+        <div class="flex gap-1 overflow-x-auto rounded-lg bg-slate-200/60 p-1 dark:bg-slate-800" role="tablist">
             @foreach ($tabs as $key => $label)
                 <button type="button" role="tab" @click="tab = '{{ $key }}'; history.replaceState(null, '', '#{{ $key }}')"
                         :class="tab === '{{ $key }}' ? 'bg-white text-brand shadow-sm dark:bg-slate-900 dark:text-white' : 'text-slate-500 hover:text-brand'"

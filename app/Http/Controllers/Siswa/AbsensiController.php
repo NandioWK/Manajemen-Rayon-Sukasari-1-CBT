@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Siswa: riwayat & kalender absensi. */
+// Controller halaman absensi siswa: menampilkan status hari ini, kalender bulan berjalan, dan 10 riwayat terakhir
 class AbsensiController extends Controller
 {
     public function index(Request $request): View

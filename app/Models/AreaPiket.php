@@ -6,6 +6,7 @@ use App\Models\Concerns\BelongsToRayon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+// Model titik/area kebersihan milik rayon (dipakai oleh jadwal_pikets)
 class AreaPiket extends Model
 {
     use BelongsToRayon;

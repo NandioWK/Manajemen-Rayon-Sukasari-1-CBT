@@ -8,7 +8,7 @@
 <div class="flex items-center justify-end gap-1.5">
     <button type="button"
             onclick="window.copyTracerLink({{ Js::from($tracerUrl) }}, {{ Js::from($a->nama) }})"
-            class="inline-flex items-center justify-center rounded-lg border border-indigo-200 bg-white p-1.5 text-[#4C5DF1] shadow-sm transition hover:bg-indigo-50 dark:border-indigo-900/50 dark:bg-slate-800 dark:text-indigo-400"
+            class="inline-flex items-center justify-center rounded-lg border border-indigo-200 bg-white p-1.5 text-blue-700 shadow-sm transition hover:bg-indigo-50 dark:border-indigo-900/50 dark:bg-slate-800 dark:text-indigo-400"
             title="Salin link Tracer Study mandiri">
         <i data-lucide="link-2" class="size-4"></i>
     </button>

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+// Model rombongan belajar (kelas), terhubung ke satu Jurusan (belongsTo) dan menaungi banyak siswa (hasMany)
 class Rombel extends Model
 {
     protected $table = 'rombels';

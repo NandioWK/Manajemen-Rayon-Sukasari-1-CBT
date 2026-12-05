@@ -13,9 +13,10 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
-/** Kelola user (admin, guru, siswa): CRUD, aktif/nonaktif, reset password. */
+// Controller CRUD manajemen user khusus Admin (admin, guru, siswa): DataTables, tambah, edit, hapus, reset password, toggle aktif
 class UserController extends Controller
 {
+    // Tampilkan halaman daftar user dan filter role/rayon
     public function index(Request $request): View
     {
         $this->authorize('viewAny', User::class);
@@ -26,6 +27,7 @@ class UserController extends Controller
         ]);
     }
 
+    // Endpoint JSON server-side untuk Yajra DataTables (mendukung filter role, rayon, status, dan pencarian)
     public function data(Request $request): JsonResponse
     {
         $this->authorize('viewAny', User::class);
@@ -56,6 +58,7 @@ class UserController extends Controller
             ->toJson();
     }
 
+    // Tampilkan form tambah akun user baru (default role guru, status aktif)
     public function create(): View
     {
         $this->authorize('create', User::class);
@@ -63,6 +66,7 @@ class UserController extends Controller
         return view('admin.users.form', ['user' => new User(['is_active' => true, 'role' => 'guru']), 'rayons' => Rayon::orderBy('name')->get()]);
     }
 
+    // Simpan akun baru: kalau role siswa, kolom nis otomatis diisi username; sinkronkan guru_id ke rayon jika guru
     public function store(UserRequest $request): RedirectResponse
     {
         $this->authorize('create', User::class);
@@ -80,6 +84,7 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')->with('success', "Akun {$user->name} berhasil dibuat.");
     }
 
+    // Tampilkan form edit data user terpilih
     public function edit(User $user): View
     {
         $this->authorize('update', $user);
@@ -87,6 +92,7 @@ class UserController extends Controller
         return view('admin.users.form', ['user' => $user, 'rayons' => Rayon::orderBy('name')->get()]);
     }
 
+    // Simpan perubahan user: cegah admin menonaktifkan diri sendiri dan abaikan password jika dikosongkan
     public function update(UserRequest $request, User $user): RedirectResponse
     {
         $this->authorize('update', $user);
@@ -114,6 +120,7 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')->with('success', 'Data akun berhasil diperbarui.');
     }
 
+    // Hapus user (soft delete) dan catat ke log aktivitas
     public function destroy(User $user): RedirectResponse
     {
         $this->authorize('delete', $user);
@@ -124,6 +131,7 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')->with('success', "Akun {$user->name} berhasil dihapus.");
     }
 
+    // Reset password user kembali ke password default dari config/sukasari.php
     public function resetPassword(User $user): RedirectResponse
     {
         $this->authorize('update', $user);
@@ -134,6 +142,7 @@ class UserController extends Controller
         return back()->with('success', "Password {$user->name} direset menjadi: ".config('sukasari.default_password'));
     }
 
+    // Ubah status aktif/nonaktif akun (tidak boleh menonaktifkan akun sendiri)
     public function toggle(Request $request, User $user): RedirectResponse
     {
         $this->authorize('update', $user);

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
+// Model jadwal piket 5R mingguan: menghubungkan siswa (user_id), area piket (area_piket_id), dan pemeriksa (verified_by)
 class JadwalPiket extends Model
 {
     public const DAFTAR_TUGAS_5R = [

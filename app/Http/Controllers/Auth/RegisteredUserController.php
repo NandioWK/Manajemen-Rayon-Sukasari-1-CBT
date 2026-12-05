@@ -12,13 +12,16 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
+// Controller registrasi akun baru (status awal belum aktif sampai diaktifkan guru pembimbing atau admin)
 class RegisteredUserController extends Controller
 {
+    // Tampilkan halaman form registrasi
     public function create(): View
     {
         return view('auth.register');
     }
 
+    // Proses daftar akun baru dalam DB::transaction: buat user non-aktif, catat log, dan kirim notifikasi ke admin/guru
     public function store(RegisterRequest $request): RedirectResponse
     {
         $data = $request->validated();

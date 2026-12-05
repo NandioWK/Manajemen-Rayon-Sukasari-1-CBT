@@ -18,10 +18,12 @@ use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
+// Controller manajemen agenda kegiatan rayon: CRUD kegiatan, generate slug unik, dan simpan presensi peserta (Many-to-Many)
 class KegiatanController extends Controller
 {
     use ResolvesPanel;
 
+    // Tampilkan daftar kegiatan rayon dan kartu ringkasan status (berjalan, direncanakan, selesai)
     public function index(Request $request): View
     {
         $this->ensureCanAccess($request);
@@ -84,6 +86,7 @@ class KegiatanController extends Controller
             ->toJson();
     }
 
+    // Tampilkan form buat kegiatan rayon baru
     public function create(): View
     {
         $this->authorize('create', Kegiatan::class);
@@ -100,6 +103,7 @@ class KegiatanController extends Controller
         ]);
     }
 
+    // Simpan kegiatan baru: buat slug unik dari judul dan simpan gambar cover bila diupload
     public function store(KegiatanRequest $request): RedirectResponse
     {
         $this->authorize('create', Kegiatan::class);
@@ -124,6 +128,7 @@ class KegiatanController extends Controller
             ->with('success', 'Kegiatan rayon berhasil dibuat.');
     }
 
+    // Tampilkan detail kegiatan beserta daftar peserta (Many-to-Many) dan foto galerinya
     public function show(Request $request, Kegiatan $kegiatan): View
     {
         $this->ensureCanAccess($request);
@@ -139,6 +144,7 @@ class KegiatanController extends Controller
         ]);
     }
 
+    // Tampilkan form edit kegiatan
     public function edit(Kegiatan $kegiatan): View
     {
         $this->authorize('update', $kegiatan);
@@ -151,6 +157,7 @@ class KegiatanController extends Controller
         ]);
     }
 
+    // Simpan perubahan data kegiatan dan gambar cover baru bila ada
     public function update(KegiatanRequest $request, Kegiatan $kegiatan): RedirectResponse
     {
         $this->authorize('update', $kegiatan);
@@ -168,6 +175,7 @@ class KegiatanController extends Controller
             ->with('success', 'Kegiatan berhasil diperbarui.');
     }
 
+    // Hapus kegiatan dari database dan catat ke ActivityLog
     public function destroy(Kegiatan $kegiatan): RedirectResponse
     {
         $this->authorize('delete', $kegiatan);
@@ -180,6 +188,7 @@ class KegiatanController extends Controller
             ->with('success', 'Kegiatan berhasil dihapus.');
     }
 
+    // Simpan presensi peserta kegiatan lewat relasi Many-to-Many sync() pada tabel pivot kegiatan_peserta
     public function presensi(Request $request, Kegiatan $kegiatan): RedirectResponse
     {
         $this->authorize('update', $kegiatan);

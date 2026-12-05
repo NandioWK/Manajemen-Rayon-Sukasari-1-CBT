@@ -8,10 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Scope;
 use Illuminate\Support\Facades\Auth;
 
-/**
- * Global scope: user non-admin hanya melihat data rayonnya sendiri.
- * Memakai Auth::hasUser() agar tidak memicu query user (hindari rekursi saat autentikasi).
- */
+// Global scope otomatis: membatasi query agar user non-admin hanya melihat data milik rayonnya sendiri
+// Memakai Auth::hasUser() supaya tidak memicu query user berulang saat proses login
 class RayonScope implements Scope
 {
     public function apply(Builder $builder, Model $model): void

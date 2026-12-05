@@ -19,16 +19,14 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Maatwebsite\Excel\Facades\Excel;
 
-/** Absensi: input manual massal dan rekap (admin, guru, pengurus). */
+// Controller absensi harian massal dan rekap bulanan (input oleh Admin/Guru/Pengurus, rekap & ekspor oleh Admin/Guru)
 class AbsensiController extends Controller
 {
     use ResolvesPanel;
 
     public function __construct(private readonly AbsensiService $service) {}
 
-    // ------------------------------------------------------------------
-    // Input manual massal
-    // ------------------------------------------------------------------
+    // Halaman form input absensi massal per tanggal (otomatis memuat status yang sudah tersimpan sebelumnya)
     public function index(Request $request): View
     {
         $this->authorizeInput($request);
@@ -56,6 +54,7 @@ class AbsensiController extends Controller
         ]);
     }
 
+    // Simpan absensi massal lewat AbsensiService::saveBulk (sekaligus cek penalti alpa 3x sebulan)
     public function store(AbsensiStoreRequest $request): RedirectResponse
     {
         $hasil = $this->service->saveBulk(
@@ -77,9 +76,7 @@ class AbsensiController extends Controller
         return redirect()->route($this->panel().'.absensi.index', $request->only('date', 'rayon_id', 'rombel_id'))->with('success', $pesan);
     }
 
-    // ------------------------------------------------------------------
-    // Rekap (admin & guru)
-    // ------------------------------------------------------------------
+    // Tampilkan rekap kehadiran bulanan seluruh siswa dan kalender detail bila satu siswa dipilih
     public function rekap(Request $request): View
     {
         $this->authorizeRekap($request);
@@ -106,6 +103,7 @@ class AbsensiController extends Controller
         ]);
     }
 
+    // Unduh rekap absensi bulanan dalam format PDF atau Excel (.xlsx) sesuai parameter ?format
     public function export(Request $request)
     {
         $this->authorizeRekap($request);
@@ -137,12 +135,14 @@ class AbsensiController extends Controller
         ];
     }
 
+    // Cek hak akses input absensi: Admin, Guru, atau Pengurus yang punya kapabilitas 'absensi'
     private function authorizeInput(Request $request): void
     {
         $u = $request->user();
-        abort_unless($u->isAdmin() || $u->isGuru() || $u->isPengurus(), 403);
+        abort_unless($u->isAdmin() || $u->isGuru() || $u->canPengurus('absensi'), 403);
     }
 
+    // Cek hak akses rekap & ekspor bulanan: khusus Admin dan Guru Pembimbing
     private function authorizeRekap(Request $request): void
     {
         $u = $request->user();

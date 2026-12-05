@@ -20,13 +20,13 @@
 <aside class="space-y-6">
     {{-- Sebaran Jurusan Card --}}
     @if ($jurusanDistribution)
-        <div class="card-interactive reveal-on-scroll rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div class="card-interactive reveal-on-scroll rounded-lg border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center justify-between mb-4">
                 <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#4C5DF1] dark:text-indigo-400">Statistik Keahlian</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-indigo-400">Statistik Keahlian</span>
                     <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Sebaran Jurusan</h3>
                 </div>
-                <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-[#4C5DF1] dark:bg-indigo-950 dark:text-indigo-300"
+                <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-blue-700 dark:bg-indigo-950 dark:text-indigo-300"
                       x-data="countUp({{ (int) $totalSiswa }}, ' Siswa')" x-text="display">
                     {{ $totalSiswa }} Siswa
                 </span>
@@ -43,7 +43,7 @@
                     <div class="group">
                         <div class="flex items-center justify-between text-xs mb-1">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span class="size-2.5 shrink-0 rounded-full transition-transform group-hover:scale-125" style="background-color: {{ $j['warna'] }}"></span>
+                                <span class="size-2.5 shrink-0 rounded-full transition-transform group-" style="background-color: {{ $j['warna'] }}"></span>
                                 <span class="font-bold text-slate-800 dark:text-slate-200">{{ $j['kode'] }}</span>
                                 <span class="truncate text-slate-400">{{ $j['nama'] }}</span>
                             </div>
@@ -62,11 +62,11 @@
     @endif
 
     {{-- Kemitraan BKK Card --}}
-    <div class="reveal-on-scroll relative overflow-hidden rounded-3xl hire-banner-gradient p-6 text-white shadow-lg shadow-indigo-500/20 transition-transform duration-300 hover:-translate-y-1">
+    <div class="reveal-on-scroll relative overflow-hidden rounded-lg hire-banner-gradient p-6 text-white shadow-lg shadow-indigo-500/20 transition-transform duration-300 ">
         <div class="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-white/10"></div>
         <div class="pointer-events-none absolute -bottom-10 -left-10 size-28 rounded-full bg-indigo-300/15"></div>
         <div class="relative">
-            <div class="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
+            <div class="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white ">
                 <i data-lucide="handshake" class="size-3.5"></i>
                 <span>Kemitraan BKK</span>
             </div>
@@ -79,7 +79,7 @@
             <a href="{{ $bkkHref }}"
                target="_blank"
                rel="noopener noreferrer"
-               class="btn-shimmer mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-xs font-black text-[#4C5DF1] shadow-sm transition hover:bg-indigo-50 active:scale-[0.98]">
+               class=" mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-black text-blue-700 shadow-sm transition hover:bg-indigo-50 active:scale-[0.98]">
                 <i data-lucide="message-circle" class="size-4"></i>
                 <span>Hubungi BKK via WhatsApp</span>
             </a>

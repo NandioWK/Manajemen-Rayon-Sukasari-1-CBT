@@ -16,12 +16,11 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
-/**
- * CRUD Data Master (jurusan, rayon, rombel, area piket, kategori pelanggaran, kategori kas)
- * dengan satu controller berbasis config/master.php + DataTables server-side.
- */
+// Controller CRUD dinamis untuk semua data master (jurusan, rombel, area piket, kategori pelanggaran, kategori kas)
+// Struktur kolom, validasi, dan model tiap master dibaca otomatis dari file config/master.php
 class MasterDataController extends Controller
 {
+    // Tampilkan halaman ringkasan semua jenis data master beserta jumlah datanya
     public function index(): View
     {
         $entities = collect(config('master'))->map(fn ($cfg, $key) => [
@@ -35,6 +34,7 @@ class MasterDataController extends Controller
         return view('admin.master.index', compact('entities'));
     }
 
+    // Tampilkan halaman tabel dan modal CRUD untuk satu entitas master terpilih
     public function entity(string $entity): View
     {
         $cfg = $this->cfg($entity);
@@ -46,6 +46,7 @@ class MasterDataController extends Controller
         ]);
     }
 
+    // Endpoint JSON DataTables server-side untuk entitas master yang diminta
     public function data(Request $request, string $entity): JsonResponse
     {
         $cfg = $this->cfg($entity);
@@ -89,6 +90,7 @@ class MasterDataController extends Controller
         return $dt->rawColumns($raw)->toJson();
     }
 
+    // Simpan data master baru sesuai konfigurasi entitas di config/master.php
     public function store(MasterDataRequest $request, string $entity): RedirectResponse
     {
         $cfg = $this->cfg($entity);
@@ -106,6 +108,7 @@ class MasterDataController extends Controller
         return redirect()->route('admin.master.entity', $entity)->with('success', "{$cfg['label']} berhasil ditambahkan.");
     }
 
+    // Perbarui data master berdasarkan entitas dan ID-nya
     public function update(MasterDataRequest $request, string $entity, int $id): RedirectResponse
     {
         $cfg = $this->cfg($entity);
@@ -118,6 +121,7 @@ class MasterDataController extends Controller
         return redirect()->route('admin.master.entity', $entity)->with('success', "{$cfg['label']} berhasil diperbarui.");
     }
 
+    // Hapus data master; jika masih terpakai foreign key tabel lain, tangkap QueryException dan tampilkan pesan aman
     public function destroy(string $entity, int $id): RedirectResponse
     {
         $cfg = $this->cfg($entity);

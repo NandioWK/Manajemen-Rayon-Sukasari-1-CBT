@@ -18,7 +18,7 @@
     </div>
 
     {{-- FILTER BAR --}}
-    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+    <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
         <form method="GET" action="{{ url()->current() }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div class="relative">
                 <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"></i>
@@ -141,7 +141,7 @@
 
                                 {{-- MODAL REJECT DENGAN CATATAN --}}
                                 <div x-show="rejectModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-                                    <div @click.away="rejectModal = false" class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-left">
+                                    <div @click.away="rejectModal = false" class="w-full max-w-md rounded-lg bg-white p-6 shadow-sm dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-left">
                                         <h3 class="font-display font-extrabold text-base text-slate-900 dark:text-white">Alasan Penolakan Sertifikat</h3>
                                         <p class="text-xs text-slate-500 mt-1">Berikan catatan alasan mengapa sertifikat {{ $s->nama }} ditolak agar siswa dapat memperbaikinya.</p>
 

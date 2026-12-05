@@ -77,7 +77,7 @@
         @else
             <div class="space-y-4">
                 @foreach ($aspirasis as $item)
-                    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900 space-y-4"
+                    <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900 space-y-4"
                          x-data="{ openBalas: false }">
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                             <div class="space-y-1.5">

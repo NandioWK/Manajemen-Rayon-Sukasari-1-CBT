@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
+// Model master jurusan (PPLG, TJKT, DKV, dll): punya banyak rombel, siswa (hasManyThrough via rombel), dan alumni
 class Jurusan extends Model
 {
     protected $table = 'jurusans';

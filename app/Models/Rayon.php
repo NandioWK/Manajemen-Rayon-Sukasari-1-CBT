@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+// Model identitas Rayon Sukasari 1: menyimpan guru pembimbing (guru_id), profil rayon, dan saldo_kas berjalan
 class Rayon extends Model
 {
     use HasActivityLogs;

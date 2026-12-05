@@ -9,7 +9,7 @@
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         @foreach ($entities as $e)
             <a href="{{ route('admin.master.entity', $e['key']) }}"
-               class="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+               class="group flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-5 shadow-soft transition  hover:border-brand-500 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
                 <div class="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand group-hover:text-accent dark:bg-slate-800">
                     <i data-lucide="{{ $e['icon'] }}" class="size-6"></i>
                 </div>

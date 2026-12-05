@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Rayon;
 use App\Models\User;
 
+// Aturan hak akses Rayon: buat/hapus khusus Admin, sedangkan Guru Pembimbing boleh mengubah profil rayon binaannya sendiri
 class RayonPolicy
 {
     public function viewAny(User $auth): bool

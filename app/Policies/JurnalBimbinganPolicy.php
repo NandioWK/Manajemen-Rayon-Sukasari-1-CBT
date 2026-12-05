@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\JurnalBimbingan;
 use App\Models\User;
 
+// Aturan hak akses Jurnal Bimbingan: siswa hanya boleh melihat jurnal miliknya sendiri yang is_private = false; edit/hapus hanya Admin atau guru pembuatnya
 class JurnalBimbinganPolicy
 {
     public function viewAny(User $auth): bool

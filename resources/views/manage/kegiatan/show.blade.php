@@ -62,7 +62,7 @@
                     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                         @foreach ($kegiatan->galeris as $foto)
                             <div class="group relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 aspect-video bg-slate-100 dark:bg-slate-900">
-                                <img src="{{ $foto->url }}" alt="{{ $foto->judul }}" class="size-full object-cover transition duration-300 group-hover:scale-105">
+                                <img src="{{ $foto->url }}" alt="{{ $foto->judul }}" class="size-full object-cover transition duration-300 group-">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent p-2 flex items-end">
                                     <span class="text-xs font-medium text-white truncate">{{ $foto->judul }}</span>
                                 </div>

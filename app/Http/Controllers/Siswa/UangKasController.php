@@ -9,6 +9,7 @@ use App\Models\UangKas;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller transparansi kas rayon untuk siswa (hanya lihat total masuk, keluar, saldo, dan riwayat transaksi)
 class UangKasController extends Controller
 {
     public function index(Request $request): View

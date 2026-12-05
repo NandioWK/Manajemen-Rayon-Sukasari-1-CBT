@@ -6,13 +6,10 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Laravel\Facades\Image;
 
-/**
- * Kompres & simpan gambar ke disk "public" (storage/app/public).
- * Dipakai untuk foto profil (Phase 1) dan bukti piket/kas/surat (Phase 2+).
- */
+// Service helper untuk resize, kompres, dan hapus gambar di storage public
 class ImageService
 {
-    /** Foto profil persegi 400x400. */
+    // Crop dan kompres foto profil menjadi persegi 400x400 kualitas JPEG 80%
     public function storeAvatar(UploadedFile $file, string $dir = 'avatars'): string
     {
         $img = method_exists(Image::getFacadeRoot(), 'read')
@@ -32,7 +29,7 @@ class ImageService
         return $path;
     }
 
-    /** Foto bukti: lebar maksimum $maxWidth px, kualitas 75, hasil umumnya jauh < 2MB. */
+    // Perkecil lebar gambar bukti (surat/galeri/kegiatan) maksimal $maxWidth px dan kompres 75% biar hemat storage
     public function storeCompressed(UploadedFile $file, string $dir, int $maxWidth = 1280): string
     {
         $img = method_exists(Image::getFacadeRoot(), 'read')
@@ -52,6 +49,7 @@ class ImageService
         return $path;
     }
 
+    // Hapus file lama dari storage public jika path-nya ada
     public function delete(?string $path): void
     {
         if ($path) {

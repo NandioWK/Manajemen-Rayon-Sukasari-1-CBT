@@ -7,7 +7,7 @@
     </x-slot:header>
 
     @forelse ($items as $p)
-        <a href="{{ route('pengumuman.show', $p) }}" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-brand-500 dark:border-slate-800 dark:bg-slate-900">
+        <a href="{{ route('pengumuman.show', $p) }}" class="block rounded-lg border border-slate-200 bg-white p-5 shadow-soft transition  hover:border-brand-500 dark:border-slate-800 dark:bg-slate-900">
             <div class="mb-2 flex flex-wrap items-center gap-2">
                 <x-badge :variant="$p->priority->badge()">{{ ucfirst($p->priority->value) }}</x-badge>
                 @if ($p->is_pinned)<x-badge variant="warning">📌</x-badge>@endif

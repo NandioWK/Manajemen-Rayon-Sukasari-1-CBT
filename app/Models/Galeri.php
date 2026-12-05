@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
+// Model foto/video dokumentasi rayon (terhubung ke rayon, kegiatan opsional, dan user pengunggah)
 class Galeri extends Model
 {
     protected $table = 'galeris';

@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Prestasi;
 use App\Models\User;
 
+// Aturan hak akses Prestasi: semua role bisa mengajukan, tapi ubah/hapus hanya Admin, Guru, atau siswa pemilik prestasi
 class PrestasiPolicy
 {
     public function viewAny(User $auth): bool

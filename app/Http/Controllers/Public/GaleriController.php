@@ -9,6 +9,7 @@ use App\Services\PublicPortalService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller Portal Publik Galeri: tampilkan dokumentasi foto/video rayon dengan filter kegiatan dan pencarian
 class GaleriController extends Controller
 {
     public function __construct(private readonly PublicPortalService $portal)

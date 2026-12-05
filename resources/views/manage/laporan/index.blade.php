@@ -141,7 +141,7 @@
             <div class="mt-6 border-t border-slate-100 pt-6 dark:border-slate-800">
                 <h3 class="mb-3 text-sm font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center justify-between">
                     <span class="flex items-center gap-2"><i data-lucide="users" class="size-4"></i> 2. Anggota Rayon Sukasari 1 & Kepatuhan Karakter</span>
-                    <span class="text-xs font-normal text-slate-500">Total: {{ count($siswaRekap) }} Siswa · Presensi KBM Resmi via Kejar.id</span>
+                    <span class="text-xs font-normal text-slate-500">Total: {{ count($siswaRekap) }} Siswa · Rekap Kehadiran Bulan Ini</span>
                 </h3>
                 <div class="grid gap-3 sm:grid-cols-4">
                     <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/40">

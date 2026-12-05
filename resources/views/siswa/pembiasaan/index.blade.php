@@ -29,13 +29,13 @@
             </form>
         </x-card>
 
-        <div class="rounded-3xl bg-gradient-to-br from-teal-600 to-brand p-6 text-white shadow-md flex items-center justify-between">
+        <div class="rounded-lg bg-gradient-to-br from-teal-600 to-brand p-6 text-white shadow-md flex items-center justify-between">
             <div>
                 <span class="text-xs font-bold text-teal-200 uppercase tracking-wider">Rata-Rata Kepatuhan</span>
                 <h4 class="font-display text-3xl font-extrabold mt-1">{{ $rataSkor }}%</h4>
                 <p class="text-[11px] text-teal-100 mt-0.5">14 hari sekolah terakhir</p>
             </div>
-            <div class="grid size-14 place-items-center rounded-2xl bg-white/10 backdrop-blur-md">
+            <div class="grid size-14 place-items-center rounded-lg bg-white/10 ">
                 <i data-lucide="award" class="size-7 text-accent"></i>
             </div>
         </div>
@@ -70,7 +70,7 @@
                         @endphp
                         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                             @foreach ($fardhuList as $key => $label)
-                                <label class="flex flex-col items-center justify-center p-3 rounded-2xl border cursor-pointer transition select-none text-center
+                                <label class="flex flex-col items-center justify-center p-3 rounded-lg border cursor-pointer transition select-none text-center
                                     {{ in_array($key, $checkedFardhu, true)
                                         ? 'border-teal-500 bg-teal-50 text-teal-900 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800'
                                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300' }}">
@@ -85,7 +85,7 @@
 
                     {{-- 2. Amalan Sunnah & Literasi --}}
                     <div class="grid gap-3 sm:grid-cols-3">
-                        <label class="flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition select-none
+                        <label class="flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition select-none
                             {{ $pembiasaan->sholat_dhuha
                                 ? 'border-teal-500 bg-teal-50/70 text-teal-900 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800'
                                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300' }}">
@@ -97,7 +97,7 @@
                             </div>
                         </label>
 
-                        <label class="flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition select-none
+                        <label class="flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition select-none
                             {{ $pembiasaan->tadarus_literasi
                                 ? 'border-teal-500 bg-teal-50/70 text-teal-900 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800'
                                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300' }}">
@@ -109,7 +109,7 @@
                             </div>
                         </label>
 
-                        <label class="flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition select-none
+                        <label class="flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition select-none
                             {{ $pembiasaan->olahraga_sehat
                                 ? 'border-teal-500 bg-teal-50/70 text-teal-900 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800'
                                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300' }}">
@@ -132,7 +132,7 @@
 
                     {{-- Catatan Guru Pembimbing --}}
                     @if ($pembiasaan->catatan_guru)
-                        <div class="rounded-2xl border border-teal-200 bg-teal-50/40 p-4 dark:border-teal-900/60 dark:bg-teal-950/30">
+                        <div class="rounded-lg border border-teal-200 bg-teal-50/40 p-4 dark:border-teal-900/60 dark:bg-teal-950/30">
                             <span class="text-[11px] font-bold text-teal-800 dark:text-teal-300 uppercase tracking-wider flex items-center gap-1.5">
                                 <i data-lucide="check-circle" class="size-3.5"></i>
                                 <span>Apresiasi Guru Pembimbing Rayon:</span>

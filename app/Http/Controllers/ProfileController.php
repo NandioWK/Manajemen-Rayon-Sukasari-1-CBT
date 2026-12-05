@@ -9,13 +9,16 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller untuk melihat dan memperbarui profil pribadi user yang sedang login
 class ProfileController extends Controller
 {
+    // Tampilkan form edit profil beserta relasi rayon dan rombel/jurusan
     public function edit(Request $request): View
     {
         return view('profile.edit', ['user' => $request->user()->load('rayon', 'rombel.jurusan')]);
     }
 
+    // Simpan perubahan profil: kalau ada foto baru, hapus foto lama lalu kompres lewat ImageService
     public function update(ProfileUpdateRequest $request, ImageService $images): RedirectResponse
     {
         $user = $request->user();

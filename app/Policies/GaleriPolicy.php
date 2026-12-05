@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Galeri;
 use App\Models\User;
 
+// Aturan hak akses Galeri: Admin, Guru, dan Pengurus (kapabilitas galeri) bisa upload; Pengurus hanya bisa hapus foto unggahannya sendiri
 class GaleriPolicy
 {
     public function viewAny(User $auth): bool

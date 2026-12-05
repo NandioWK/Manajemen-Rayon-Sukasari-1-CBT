@@ -9,8 +9,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+// Controller backup database khusus Admin untuk melihat info tabel dan mengunduh dump .sql
 class BackupController extends Controller
 {
+    // Tampilkan nama database aktif dan jumlah tabel yang akan dibackup
     public function index(): View
     {
         $driver = DB::getDriverName();
@@ -29,6 +31,7 @@ class BackupController extends Controller
         ]);
     }
 
+    // Generate file .sql secara streaming (struktur CREATE TABLE + INSERT data per 100 baris) lalu unduh ke browser
     public function download(): StreamedResponse
     {
         $fileName = 'backup-sukasari1-' . date('Y-m-d-His') . '.sql';

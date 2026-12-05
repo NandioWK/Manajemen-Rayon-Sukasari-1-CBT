@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// Model absensi harian siswa (unik per user_id + date), menyimpan relasi ke siswa dan pencatat (recorded_by)
 class Absensi extends Model
 {
     protected $table = 'absensis';

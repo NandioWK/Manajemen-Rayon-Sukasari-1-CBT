@@ -24,9 +24,9 @@
     </div>
 
     {{-- Banner Keyakinan 03 --}}
-    <div class="mb-6 rounded-3xl border border-rose-200/80 bg-rose-50/50 p-5 dark:border-rose-950/60 dark:bg-rose-950/20">
+    <div class="mb-6 rounded-lg border border-rose-200/80 bg-rose-50/50 p-5 dark:border-rose-950/60 dark:bg-rose-950/20">
         <div class="flex items-start gap-3.5">
-            <span class="grid size-10 shrink-0 place-items-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-900/60 dark:text-rose-300">
+            <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-rose-100 text-rose-600 dark:bg-rose-900/60 dark:text-rose-300">
                 <i data-lucide="shield-alert" class="size-5"></i>
             </span>
             <div>
@@ -60,7 +60,7 @@
         @else
             <div class="space-y-4">
                 @foreach ($aspirasis as $item)
-                    <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-slate-900/50 space-y-4">
+                    <div class="rounded-lg border border-slate-200 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-slate-900/50 space-y-4">
                         <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                             <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2">

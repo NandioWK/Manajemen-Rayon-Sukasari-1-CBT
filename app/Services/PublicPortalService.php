@@ -9,8 +9,10 @@ use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
+// Service penyedia data bersama untuk halaman Portal Publik (profil rayon, grafik jurusan, link WA BKK, keyakinan kelas)
 class PublicPortalService
 {
+    // Ambil data profil Rayon Sukasari 1 beserta guru pembimbingnya (di-cache dalam 1 request pakai once)
     public function rayon(): ?Rayon
     {
         return once(fn () => Rayon::where('name', 'Sukasari 1')
@@ -19,11 +21,7 @@ class PublicPortalService
             ?? Rayon::with('guru')->first());
     }
 
-    /**
-     * Distribusi siswa aktif per jurusan untuk progress bar & Chart.js doughnut.
-     *
-     * @return array{total_siswa: int, items: Collection, chart: array{labels: array, counts: array, colors: array}}
-     */
+    // Hitung sebaran jumlah siswa aktif per jurusan untuk progress bar & grafik doughnut Chart.js
     public function jurusanDistribution(?Rayon $rayon): array
     {
         $rayonId = $rayon?->id;
@@ -34,6 +32,7 @@ class PublicPortalService
                 ->where('is_active', true)
                 ->count();
 
+            // Join users ke rombels supaya bisa mengelompokkan jumlah siswa berdasarkan jurusan_id
             $countsByJurusan = User::query()
                 ->join('rombels', 'users.rombel_id', '=', 'rombels.id')
                 ->where('users.role', UserRole::Siswa->value)
@@ -72,7 +71,7 @@ class PublicPortalService
             ];
         };
 
-        // Hanya simpan array murni ke File Cache agar aman dari serializable_classes=false
+        // Simpan hasil hitungan ke cache selama 30 detik biar halaman depan ringan
         $raw = app()->runningUnitTests()
             ? $computeRaw()
             : Cache::remember('portal_jurusan_dist_' . ($rayonId ?? 'all'), 30, $computeRaw);
@@ -84,6 +83,7 @@ class PublicPortalService
         ];
     }
 
+    // Buat link WhatsApp ke BKK SMK Wikrama Bogor untuk tombol kemitraan / rekrutmen
     public function bkkWhatsappUrl(?string $pesan = null): string
     {
         $number = preg_replace('/[^0-9]/', '', (string) config('sukasari.bkk_whatsapp', '6281998964210'));
@@ -92,6 +92,7 @@ class PublicPortalService
         return 'https://wa.me/'.$number.'?text='.rawurlencode($text);
     }
 
+    // Daftar 4 keyakinan rayon yang ditampilkan di halaman landing publik
     public function keyakinan(): array
     {
         return [

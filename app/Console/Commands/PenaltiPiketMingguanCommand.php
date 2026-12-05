@@ -10,6 +10,8 @@ use App\Services\PiketService;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
+// Command artisan terjadwal (tiap Sabtu 08.00 WIB di routes/console.php)
+// Alur: cari semua jadwal piket minggu ini/kemarin yang masih Pending (belum piket) lalu jalankan PiketService::tolak() untuk potong poin otomatis
 class PenaltiPiketMingguanCommand extends Command
 {
     protected $signature = 'sukasari:piket-penalti-mingguan {--week= : Tanggal Senin awal minggu (Y-m-d)}';

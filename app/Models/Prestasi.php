@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
+// Model prestasi lomba siswa: hanya status_verifikasi = verified yang tampil di Portal Publik, punya mapping poin per tingkat
 class Prestasi extends Model
 {
     public const TINGKATS = [

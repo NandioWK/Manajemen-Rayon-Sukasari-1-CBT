@@ -18,6 +18,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\View\View;
 
+// Controller dashboard Admin: menghitung statistik utama, grafik piket, sebaran jurusan, arus kas 6 bulan, dan poin siswa
 class DashboardController extends Controller
 {
     public function index(): View
@@ -25,6 +26,7 @@ class DashboardController extends Controller
         $rayon = Rayon::with('guru')->where('name', 'Sukasari 1')->first() ?? Rayon::with('guru')->first();
         $rayonId = $rayon?->id;
 
+        // Kartu statistik ringkas di bagian atas dashboard admin
         $stats = [
             'siswa_aktif' => User::siswa()->active()->when($rayonId, fn ($q) => $q->where('rayon_id', $rayonId))->count(),
             'guru' => User::where('role', UserRole::Guru->value)->count(),

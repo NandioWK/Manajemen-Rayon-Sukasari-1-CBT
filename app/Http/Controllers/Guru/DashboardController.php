@@ -13,11 +13,13 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller dashboard Guru Pembimbing: menampilkan ringkasan siswa binaan, progres piket, grafik poin, dan jurnal terbaru
 class DashboardController extends Controller
 {
     public function index(Request $request): View
     {
         $guru = $request->user();
+        // Ambil rayon binaan guru, fallback ke Sukasari 1 jika belum ter-assign
         $rayon = $guru->rayon ?? Rayon::where('name', 'Sukasari 1')->first() ?? Rayon::first();
 
         $stats = null;

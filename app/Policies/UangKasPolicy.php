@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\UangKas;
 use App\Models\User;
 
+// Aturan hak akses Uang Kas: Bendahara/Pengurus bisa tambah dan edit transaksi buatannya sendiri, sedangkan hapus khusus Admin dan Guru
 class UangKasPolicy
 {
     public function viewAny(User $auth): bool

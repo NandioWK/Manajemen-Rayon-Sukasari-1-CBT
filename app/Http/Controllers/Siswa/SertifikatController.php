@@ -9,8 +9,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
+// Controller unggah dan kelola sertifikat keahlian/lisensi milik siswa (status awal pending untuk dicek guru)
 class SertifikatController extends Controller
 {
+    // Tampilkan daftar sertifikat siswa dan hitungan per status (verified, pending, rejected)
     public function index(): View
     {
         $user = auth()->user();
@@ -29,6 +31,7 @@ class SertifikatController extends Controller
         return view('siswa.sertifikat.index', compact('sertifikats', 'stats'));
     }
 
+    // Unggah file sertifikat (PDF/gambar max 5MB) ke storage public dan simpan dengan status pending
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -61,6 +64,7 @@ class SertifikatController extends Controller
         return redirect()->route('siswa.sertifikat.index')->with('success', 'Sertifikat berhasil diunggah dan menunggu verifikasi guru pembimbing.');
     }
 
+    // Hapus sertifikat milik sendiri beserta file fisiknya di storage public
     public function destroy(Sertifikat $sertifikat): RedirectResponse
     {
         abort_unless($sertifikat->user_id === auth()->id(), 403);

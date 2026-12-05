@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Kegiatan;
 use App\Models\User;
 
+// Aturan hak akses Kegiatan: Pengurus berhak buat/edit kegiatan, tapi hapus kegiatan hanya boleh oleh Admin dan Guru
 class KegiatanPolicy
 {
     public function viewAny(User $auth): bool

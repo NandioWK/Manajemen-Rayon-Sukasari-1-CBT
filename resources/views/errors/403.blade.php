@@ -1,7 +1,7 @@
 <x-layouts.base title="403 · Akses Ditolak">
     <div class="grid min-h-screen place-items-center px-6">
         <div class="max-w-md text-center">
-            <div class="mx-auto mb-6 grid size-20 place-items-center rounded-3xl bg-red-50 text-danger dark:bg-red-950/40">
+            <div class="mx-auto mb-6 grid size-20 place-items-center rounded-lg bg-red-50 text-danger dark:bg-red-950/40">
                 <i data-lucide="shield-x" class="size-10"></i>
             </div>
             <p class="font-display text-6xl font-extrabold text-brand dark:text-white">403</p>

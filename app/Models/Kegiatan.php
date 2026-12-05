@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+// Model agenda kegiatan rayon: memakai slug sebagai route key, punya relasi Many-to-Many peserta dan HasMany galeri
 class Kegiatan extends Model
 {
     use BelongsToRayon, HasActivityLogs;

@@ -15,6 +15,8 @@ use App\Models\User;
 use App\Services\PublicPortalService;
 use Illuminate\View\View;
 
+// Controller halaman depan (Landing Page) Portal Publik Rayon Sukasari 1
+// Menampilkan statistik ringkas, pengumuman terbaru, prestasi terverifikasi, talenta, galeri, kegiatan, dan alumni
 class LandingController extends Controller
 {
     public function __construct(private readonly PublicPortalService $portal)

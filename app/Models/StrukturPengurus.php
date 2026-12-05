@@ -7,6 +7,7 @@ use App\Models\Concerns\BelongsToRayon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// Model struktur pengurus rayon per periode: menghubungkan siswa (user_id) dengan jabatannya (ketua, bendahara, dll)
 class StrukturPengurus extends Model
 {
     use BelongsToRayon;

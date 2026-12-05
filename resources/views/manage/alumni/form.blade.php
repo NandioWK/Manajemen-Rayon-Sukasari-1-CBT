@@ -38,7 +38,7 @@
             <x-input name="linkedin_url" label="Tautan LinkedIn / Portofolio" :value="$alumni->linkedin_url" placeholder="Contoh: https://linkedin.com/in/alya-rahmadani" />
 
             {{-- Mentorship Toggle --}}
-            <div class="md:col-span-2 rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/20 space-y-3">
+            <div class="md:col-span-2 rounded-lg border border-emerald-200/80 bg-emerald-50/50 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/20 space-y-3">
                 <label class="flex items-start gap-3 cursor-pointer">
                     <input type="checkbox" name="is_mentor" value="1" x-model="isMentor" class="mt-0.5 size-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
                     <div>

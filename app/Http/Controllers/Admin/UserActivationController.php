@@ -11,12 +11,10 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Aktivasi akun hasil register (Phase 1).
- * Manajemen user lengkap (CRUD, impor Excel, reset password) dibuat di Phase 2.
- */
+// Controller untuk menyetujui atau menolak akun pendaftar baru (dipakai oleh Admin dan Guru Pembimbing)
 class UserActivationController extends Controller
 {
+    // Aktifkan akun pendaftar: ubah is_active jadi true, tetapkan rayonnya, kirim notifikasi, dan catat log
     public function activate(ActivateUserRequest $request, User $user): RedirectResponse
     {
         $this->authorize('activate', $user);
@@ -46,6 +44,7 @@ class UserActivationController extends Controller
         return back()->with('success', "Akun {$user->name} berhasil diaktifkan.");
     }
 
+    // Tolak pendaftaran akun yang masih non-aktif (pakai soft delete supaya riwayat tetap tersimpan)
     public function reject(User $user): RedirectResponse
     {
         $this->authorize('activate', $user);

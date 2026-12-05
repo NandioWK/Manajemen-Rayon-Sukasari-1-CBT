@@ -36,7 +36,7 @@
         {{-- Modal form tambah/ubah --}}
         <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center" role="dialog" aria-modal="true" @keydown.escape.window="open = false">
             <div class="absolute inset-0 bg-slate-900/60" @click="open = false"></div>
-            <div class="relative w-full overflow-hidden rounded-2xl bg-white shadow-2xl sm:max-w-lg dark:bg-slate-900">
+            <div class="relative w-full overflow-hidden rounded-lg bg-white shadow-sm sm:max-w-lg dark:bg-slate-900">
                 <header class="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-slate-800">
                     <h3 class="font-display text-lg font-bold" x-text="mode === 'create' ? 'Tambah {{ $cfg['label'] }}' : 'Ubah {{ $cfg['label'] }}'"></h3>
                     <button type="button" @click="open = false" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Tutup"><i data-lucide="x" class="size-5"></i></button>

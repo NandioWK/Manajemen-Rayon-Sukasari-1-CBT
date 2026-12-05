@@ -8,8 +8,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller verifikasi sertifikat keahlian & lisensi yang diajukan siswa (Admin & Guru Pembimbing)
 class SertifikatVerifikasiController extends Controller
 {
+    // Tampilkan daftar sertifikat siswa di rayon beserta filter status, jenis, dan pencarian
     public function index(Request $request): View
     {
         $user = auth()->user();
@@ -44,6 +46,7 @@ class SertifikatVerifikasiController extends Controller
         return view('shared.sertifikat.index', compact('sertifikats', 'stats'));
     }
 
+    // Setujui sertifikat siswa (ubah status ke verified agar tampil di Portal Publik)
     public function verify(Request $request, Sertifikat $sertifikat): RedirectResponse
     {
         $this->authorizeRayon($sertifikat);
@@ -56,6 +59,7 @@ class SertifikatVerifikasiController extends Controller
         return back()->with('success', "Sertifikat '{$sertifikat->nama}' berhasil diverifikasi.");
     }
 
+    // Tolak sertifikat siswa dengan wajib menyertakan alasan penolakan di kolom catatan
     public function reject(Request $request, Sertifikat $sertifikat): RedirectResponse
     {
         $this->authorizeRayon($sertifikat);
@@ -72,6 +76,7 @@ class SertifikatVerifikasiController extends Controller
         return back()->with('warning', "Sertifikat '{$sertifikat->nama}' ditolak.");
     }
 
+    // Pastikan guru hanya bisa memverifikasi sertifikat siswa dari rayon binaannya sendiri
     private function authorizeRayon(Sertifikat $sertifikat): void
     {
         $user = auth()->user();

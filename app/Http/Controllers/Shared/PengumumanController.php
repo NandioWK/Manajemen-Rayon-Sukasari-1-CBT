@@ -18,14 +18,13 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
-/**
- * Pengumuman: admin/guru/pengurus mengelola, siswa membaca.
- * Setiap pengumuman baru otomatis membuat notifikasi untuk semua anggota rayon (dalam transaksi).
- */
+// Controller pengumuman rayon: Admin/Guru/Pengurus membuat pengumuman, siswa membaca dalam bentuk feed
+// Saat pengumuman baru disimpan, sistem otomatis mengirim notifikasi massal ke seluruh anggota aktif rayon
 class PengumumanController extends Controller
 {
     use ResolvesPanel;
 
+    // Tampilkan feed pengumuman untuk siswa atau tabel manajemen untuk Admin/Guru/Pengurus
     public function index(Request $request): View
     {
         $this->authorize('viewAny', Pengumuman::class);
@@ -76,6 +75,7 @@ class PengumumanController extends Controller
             ->toJson();
     }
 
+    // Tampilkan halaman detail pengumuman (bisa dibuka semua role dalam rayon yang sama)
     public function show(Pengumuman $pengumuman): View
     {
         $this->authorize('view', $pengumuman);
@@ -83,6 +83,7 @@ class PengumumanController extends Controller
         return view('pengumuman.show', ['p' => $pengumuman->load('author', 'rayon')]);
     }
 
+    // Tampilkan form buat pengumuman baru
     public function create(Request $request): View
     {
         $this->authorize('create', Pengumuman::class);
@@ -90,12 +91,14 @@ class PengumumanController extends Controller
         return view('manage.pengumuman.form', $this->formData($request, new Pengumuman(['priority' => 'biasa'])));
     }
 
+    // Simpan pengumuman baru dan kirim notifikasi massal ke seluruh anggota aktif rayon dalam 1 transaksi DB (chunk per 200 baris)
     public function store(PengumumanRequest $request): RedirectResponse
     {
         $this->authorize('create', Pengumuman::class);
 
         $user = $request->user();
         $data = $request->safe()->except('attachment');
+        // Pengurus tidak diizinkan mengirim prioritas darurat (otomatis diturunkan ke penting)
         if (! $user->isAdmin() && ! $user->isGuru() && ($data['priority'] ?? null) === 'darurat') {
             $data['priority'] = 'penting';
         }
@@ -135,6 +138,7 @@ class PengumumanController extends Controller
         return redirect()->route($this->panel().'.pengumuman.index')->with('success', 'Pengumuman terbit dan notifikasi dikirim ke anggota rayon.');
     }
 
+    // Tampilkan form edit pengumuman
     public function edit(Request $request, Pengumuman $pengumuman): View
     {
         $this->authorize('update', $pengumuman);
@@ -142,6 +146,7 @@ class PengumumanController extends Controller
         return view('manage.pengumuman.form', $this->formData($request, $pengumuman));
     }
 
+    // Simpan perubahan pengumuman dan ganti file lampiran jika diupload ulang
     public function update(PengumumanRequest $request, Pengumuman $pengumuman): RedirectResponse
     {
         $this->authorize('update', $pengumuman);
@@ -167,6 +172,7 @@ class PengumumanController extends Controller
         return redirect()->route($this->panel().'.pengumuman.index')->with('success', 'Pengumuman berhasil diperbarui.');
     }
 
+    // Hapus file lampiran (jika ada) lalu hapus data pengumuman dari database
     public function destroy(Pengumuman $pengumuman): RedirectResponse
     {
         $this->authorize('delete', $pengumuman);

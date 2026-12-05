@@ -10,11 +10,11 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * Transaksi (a): pencatatan / ubah / hapus uang_kas + sinkronisasi atomik rayons.saldo_kas.
- */
+// Service pencatatan keuangan kas rayon (tambah, ubah, hapus)
+// Setiap operasi dibungkus DB::transaction agar saldo_kas di tabel rayons selalu sinkron dengan tabel uang_kas
 class KasService
 {
+    // Catat transaksi kas baru (masuk/keluar), simpan bukti struk jika ada, lalu hitung ulang saldo rayon
     public function record(array $data, ?UploadedFile $proof, User $creator): UangKas
     {
         return DB::transaction(function () use ($data, $proof, $creator) {
@@ -22,6 +22,7 @@ class KasService
                 $data['proof_file'] = $proof->store('kas', 'public');
             }
 
+            // Default diarahkan ke Rayon Sukasari 1 jika rayon_id belum terisi
             $data['rayon_id'] = $data['rayon_id'] ?? (Rayon::where('name', 'Sukasari 1')->value('id') ?? Rayon::value('id') ?? 1);
             $data['created_by'] = $creator->id;
 
@@ -32,6 +33,7 @@ class KasService
         });
     }
 
+    // Ubah data transaksi kas, ganti file bukti bila diupload ulang, lalu sinkronkan ulang saldo rayon
     public function update(UangKas $kas, array $data, ?UploadedFile $proof): UangKas
     {
         return DB::transaction(function () use ($kas, $data, $proof) {
@@ -54,6 +56,7 @@ class KasService
         });
     }
 
+    // Hapus transaksi kas beserta file struknya, lalu hitung ulang saldo rayon
     public function delete(UangKas $kas): void
     {
         DB::transaction(function () use ($kas) {
@@ -68,6 +71,7 @@ class KasService
         });
     }
 
+    // Hitung ulang saldo kas rayon = total masuk dikurangi total keluar, lalu simpan ke kolom rayons.saldo_kas
     public function syncSaldoRayon(int $rayonId): int
     {
         $totals = UangKas::withoutGlobalScopes()

@@ -9,8 +9,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller kotak aspirasi & konseling sebaya untuk siswa: kirim laporan (bisa anonim) dan pantau status tanggapannya
 class AspirasiController extends Controller
 {
+    // Tampilkan daftar aspirasi milik siswa yang login beserta ringkasan statusnya
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -34,6 +36,7 @@ class AspirasiController extends Controller
         ]);
     }
 
+    // Simpan aspirasi/konseling baru dari siswa (status awal menunggu, opsi is_anonim menyembunyikan nama di tampilan)
     public function store(Request $request): RedirectResponse
     {
         $user = $request->user();

@@ -9,8 +9,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller kotak aspirasi & konseling sebaya untuk Admin/Guru: pantau laporan siswa dan berikan tanggapan
 class AspirasiManageController extends Controller
 {
+    // Tampilkan daftar aspirasi masuk beserta filter kategori, status, dan ringkasan statistiknya
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -55,6 +57,7 @@ class AspirasiManageController extends Controller
         ]);
     }
 
+    // Simpan tanggapan dan ubah status aspirasi (menunggu/diproses/selesai) beserta penanggap & waktunya
     public function update(Request $request, Aspirasi $aspirasi): RedirectResponse
     {
         abort_unless($request->user()->isAdmin() || $request->user()->isGuru(), 403);

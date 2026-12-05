@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// Model jurnal pembiasaan ibadah & karakter harian siswa, lengkap dengan rumus hitungSkor() 0-100%
 class PembiasaanHarian extends Model
 {
     use HasFactory, BelongsToRayon;

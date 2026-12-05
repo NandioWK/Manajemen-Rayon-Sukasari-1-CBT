@@ -8,7 +8,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// Aturan mingguan: evaluasi siswa yang belum piket 1 minggu setiap Sabtu pagi
+// Jadwal otomatis mingguan: setiap Sabtu jam 08.00 WIB sistem cek siswa yang belum piket lalu potong poin
 Schedule::command('sukasari:piket-penalti-mingguan')
     ->weeklyOn(6, '08:00')
     ->timezone('Asia/Jakarta');

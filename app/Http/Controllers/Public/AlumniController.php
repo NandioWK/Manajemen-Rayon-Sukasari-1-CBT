@@ -13,12 +13,14 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
+// Controller Portal Publik Alumni: direktori alumni, grafik status karier, peta sebaran kota, dan form tracer study mandiri (via token)
 class AlumniController extends Controller
 {
     public function __construct(private readonly PublicPortalService $portal)
     {
     }
 
+    // Tampilkan direktori publik alumni dengan filter angkatan, status, jurusan, kota, dan status mentor
     public function index(Request $request): View
     {
         $rayon = $this->portal->rayon();

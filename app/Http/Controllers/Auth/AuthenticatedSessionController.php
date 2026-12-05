@@ -10,13 +10,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
+// Controller autentikasi untuk proses login dan logout user
 class AuthenticatedSessionController extends Controller
 {
+    // Tampilkan halaman form login
     public function create(): View
     {
         return view('auth.login');
     }
 
+    // Proses login: validasi kredensial di LoginRequest, regenerasi session, catat log, lalu arahkan ke /dashboard
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
@@ -28,6 +31,7 @@ class AuthenticatedSessionController extends Controller
         return redirect()->route('dashboard');
     }
 
+    // Proses logout: catat log, hapus sesi, buat ulang CSRF token, lalu kembali ke halaman login
     public function destroy(Request $request): RedirectResponse
     {
         if ($user = $request->user()) {

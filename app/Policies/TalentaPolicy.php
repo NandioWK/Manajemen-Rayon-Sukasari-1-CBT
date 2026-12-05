@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Talenta;
 use App\Models\User;
 
+// Aturan hak akses Profil Talenta: bisa diubah/dihapus oleh Admin, Guru, atau siswa pemilik profilnya
 class TalentaPolicy
 {
     public function viewAny(User $auth): bool

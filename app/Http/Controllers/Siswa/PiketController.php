@@ -11,8 +11,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller piket 5R siswa: lihat jadwal piket minggu ini dan kirim laporan checklist tugas 5R
 class PiketController extends Controller
 {
+    // Tampilkan jadwal piket minggu berjalan, riwayat 12 piket terakhir, dan daftar checklist 5R
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -26,6 +28,7 @@ class PiketController extends Controller
         ]);
     }
 
+    // Kirim laporan checklist 5R siswa: validasi kepemilikan jadwal & tanggal tidak boleh masa depan, lalu proses lewat PiketService
     public function upload(UploadPiketRequest $request, JadwalPiket $jadwal, PiketService $service): RedirectResponse
     {
         $this->authorize('upload', $jadwal);

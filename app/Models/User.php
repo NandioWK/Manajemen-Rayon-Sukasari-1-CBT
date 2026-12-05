@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role as SpatieRole;
 use Spatie\Permission\Traits\HasRoles;
 
+// Model pusat akun pengguna (admin, guru, siswa, pengurus) beserta relasi ke seluruh modul rayon
+// Menggunakan SoftDeletes agar data siswa/user yang dihapus tetap aman untuk riwayat transaksi dan log
 class User extends Authenticatable
 {
     use HasActivityLogs, HasFactory, HasRoles, Notifiable, SoftDeletes;
@@ -245,6 +247,7 @@ class User extends Authenticatable
 
         return in_array($capability, [
             'pengumuman',
+            'absensi',
             'siswa.view',
             'kas.view',
             'kas.manage',

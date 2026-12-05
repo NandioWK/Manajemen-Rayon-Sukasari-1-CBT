@@ -17,10 +17,13 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
+// Controller pencatatan poin pelanggaran dan apresiasi siswa (Admin & Guru Pembimbing)
+// Menggunakan PoinService agar total_poin siswa otomatis berubah dan opsional membuat link WhatsApp ke wali murid
 class PoinKedisiplinanController extends Controller
 {
     use ResolvesPanel;
 
+    // Tampilkan ringkasan jumlah catatan poin, apresiasi, pelanggaran, dan tabel DataTables
     public function index(Request $request): View
     {
         $this->authorize('viewAny', PoinKedisiplinan::class);
@@ -92,6 +95,7 @@ class PoinKedisiplinanController extends Controller
             ->toJson();
     }
 
+    // Tampilkan form tambah catatan poin baru
     public function create(): View
     {
         $this->authorize('create', PoinKedisiplinan::class);
@@ -105,6 +109,7 @@ class PoinKedisiplinanController extends Controller
         ]);
     }
 
+    // Simpan catatan poin lewat PoinService (update total_poin & notifikasi), lalu siapkan link WA orang tua jika dicentang
     public function store(PoinRequest $request): RedirectResponse
     {
         $this->authorize('create', PoinKedisiplinan::class);
@@ -113,6 +118,7 @@ class PoinKedisiplinanController extends Controller
         $siswa = User::findOrFail($data['user_id']);
         $kategori = !empty($data['kategori_pelanggaran_id']) ? KategoriPelanggaran::find($data['kategori_pelanggaran_id']) : null;
 
+        // Pastikan nilai poin bertanda negatif jika jenisnya pelanggaran
         $pointVal = (int) $data['point_value'];
         if ($data['type'] === PoinType::Pelanggaran->value && $pointVal > 0) {
             $pointVal = -$pointVal;
@@ -152,6 +158,7 @@ class PoinKedisiplinanController extends Controller
         return $redirect;
     }
 
+    // Tampilkan form edit catatan poin terpilih
     public function edit(PoinKedisiplinan $poin): View
     {
         $this->authorize('update', $poin);
@@ -165,6 +172,7 @@ class PoinKedisiplinanController extends Controller
         ]);
     }
 
+    // Perbarui catatan poin dan sesuaikan selisih total_poin siswa melalui PoinService
     public function update(PoinRequest $request, PoinKedisiplinan $poin): RedirectResponse
     {
         $this->authorize('update', $poin);
@@ -176,6 +184,7 @@ class PoinKedisiplinanController extends Controller
             ->with('success', 'Catatan poin berhasil diperbarui.');
     }
 
+    // Hapus catatan poin dan kembalikan nilai total_poin siswa melalui PoinService
     public function destroy(PoinKedisiplinan $poin): RedirectResponse
     {
         $this->authorize('delete', $poin);

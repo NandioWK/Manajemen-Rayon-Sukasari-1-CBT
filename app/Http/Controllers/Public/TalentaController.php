@@ -11,12 +11,14 @@ use App\Services\PublicPortalService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller Portal Publik Talenta: etalase profil & portofolio karya siswa terverifikasi untuk industri/BKK
 class TalentaController extends Controller
 {
     public function __construct(private readonly PublicPortalService $portal)
     {
     }
 
+    // Tampilkan daftar talenta siswa terverifikasi dengan filter jurusan, keahlian, peluang, dan sertifikasi
     public function index(Request $request): View
     {
         $rayon = $this->portal->rayon();
@@ -90,6 +92,7 @@ class TalentaController extends Controller
         ]);
     }
 
+    // Tampilkan halaman profil publik & portofolio satu siswa berdasarkan username (hanya jika talenta sudah terverifikasi)
     public function show(string $username): View
     {
         $rayon = $this->portal->rayon();

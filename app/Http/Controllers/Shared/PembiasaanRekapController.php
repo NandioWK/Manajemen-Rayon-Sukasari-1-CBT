@@ -10,8 +10,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller rekap pembiasaan harian siswa: Guru/Admin memantau kepatuhan ibadah, olahraga, literasi, dan memberi catatan
 class PembiasaanRekapController extends Controller
 {
+    // Tampilkan rekap pengisian pembiasaan harian seluruh siswa rayon pada tanggal yang dipilih
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -62,6 +64,7 @@ class PembiasaanRekapController extends Controller
         ]);
     }
 
+    // Simpan catatan/umpan balik dari guru pembimbing pada entri pembiasaan harian siswa
     public function beriCatatan(Request $request, PembiasaanHarian $pembiasaan): RedirectResponse
     {
         $validated = $request->validate([

@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Pengumuman;
 use App\Models\User;
 
+// Aturan hak akses Pengumuman: bisa dilihat sesama rayon; Pengurus hanya bisa edit/hapus pengumuman buatannya sendiri
 class PengumumanPolicy
 {
     public function viewAny(User $auth): bool

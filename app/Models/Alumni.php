@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
+// Model direktori & tracer study alumni: otomatis buat tracer_token unik saat dibuat agar alumni bisa update karier tanpa login
 class Alumni extends Model
 {
     protected $table = 'alumnis';

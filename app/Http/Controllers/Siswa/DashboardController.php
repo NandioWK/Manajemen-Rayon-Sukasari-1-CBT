@@ -11,6 +11,7 @@ use App\Models\UangKas;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller dashboard siswa: menampilkan jadwal piket minggu ini, grafik piket, pengumuman, riwayat poin, dan saldo kas rayon
 class DashboardController extends Controller
 {
     public function index(Request $request): View

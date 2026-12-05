@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\JadwalPiket;
 use App\Models\User;
 
+// Aturan hak akses Jadwal Piket: validasi oleh Admin, Guru rayonnya, atau Koordinator Piket; lapor/upload hanya oleh siswa pemilik jadwal
 class JadwalPiketPolicy
 {
     /** Validasi (setujui/tolak) & atur jadwal: admin, guru pada rayonnya, atau pengurus piket pada rayonnya. */

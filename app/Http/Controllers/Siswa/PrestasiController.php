@@ -10,8 +10,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller pengajuan prestasi mandiri oleh siswa (status awal pending sampai diverifikasi guru pembimbing)
 class PrestasiController extends Controller
 {
+    // Tampilkan daftar prestasi milik siswa yang login dan ringkasan status verifikasinya
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -32,6 +34,7 @@ class PrestasiController extends Controller
         ]);
     }
 
+    // Tampilkan form pengajuan prestasi mandiri oleh siswa
     public function create(): View
     {
         return view('siswa.prestasi.form', [
@@ -50,6 +53,7 @@ class PrestasiController extends Controller
         ]);
     }
 
+    // Simpan pengajuan prestasi siswa (status otomatis Pending agar dicek guru sebelum tampil di Portal Publik)
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([

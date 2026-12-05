@@ -13,10 +13,12 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
+// Controller kurasi profil talenta & portofolio siswa: verifikasi agar tampil di Portal Publik dan tandai unggulan
 class TalentaController extends Controller
 {
     use ResolvesPanel;
 
+    // Tampilkan ringkasan jumlah profil talenta (total, terverifikasi, unggulan) dan tabel DataTables
     public function index(Request $request): View
     {
         $this->authorize('viewAny', Talenta::class);
@@ -93,6 +95,7 @@ class TalentaController extends Controller
             ->toJson();
     }
 
+    // Tampilkan halaman detail profil talenta beserta daftar karya portofolio siswa
     public function show(Talenta $talenta): View
     {
         $this->authorize('view', $talenta);
@@ -105,6 +108,7 @@ class TalentaController extends Controller
         ]);
     }
 
+    // Tandai atau batalkan status Talenta Unggulan (featured) agar muncul di urutan teratas Portal Publik
     public function toggleFeatured(Talenta $talenta): RedirectResponse
     {
         $this->authorize('update', $talenta);
@@ -116,6 +120,7 @@ class TalentaController extends Controller
         return back()->with('success', "Talenta siswa berhasil {$status}.");
     }
 
+    // Aktifkan atau nonaktifkan verifikasi publikasi profil talenta siswa
     public function toggleVerified(Talenta $talenta): RedirectResponse
     {
         $this->authorize('update', $talenta);
@@ -127,6 +132,7 @@ class TalentaController extends Controller
         return back()->with('success', "Profil talenta {$status}.");
     }
 
+    // Hapus profil talenta siswa dari database
     public function destroy(Talenta $talenta): RedirectResponse
     {
         $this->authorize('delete', $talenta);

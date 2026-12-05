@@ -27,6 +27,12 @@ return [
     ],
 
     'Kegiatan Harian' => [
+        ['label' => 'Absensi Kehadiran', 'icon' => 'calendar-check-2', 'routes' => [
+            'admin' => 'admin.absensi.index', 'guru' => 'guru.absensi.index', 'siswa' => 'siswa.absensi.index',
+        ], 'match' => ['admin.absensi.*', 'guru.absensi.*', 'siswa.absensi.*']],
+        ['label' => 'Input Absensi Rayon', 'icon' => 'user-check', 'routes' => [
+            'pengurus' => 'pengurus.absensi.index',
+        ], 'pengurus_cap' => 'absensi', 'match' => ['pengurus.absensi.*']],
         ['label' => 'Jadwal & Rekap Piket', 'icon' => 'spray-can', 'routes' => [
             'admin' => 'admin.piket.index', 'guru' => 'guru.piket.index', 'siswa' => 'siswa.piket.index',
         ], 'match' => ['admin.piket.*', 'guru.piket.*', 'siswa.piket.*']],

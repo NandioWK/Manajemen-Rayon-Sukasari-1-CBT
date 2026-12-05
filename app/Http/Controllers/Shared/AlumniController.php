@@ -23,10 +23,12 @@ use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Yajra\DataTables\Facades\DataTables;
 
+// Controller pengelolaan data alumni, tracer study, ekspor Excel/PDF, dan proses kelulusan massal kelas 12
 class AlumniController extends Controller
 {
     use ResolvesPanel;
 
+    // Tampilkan daftar alumni, statistik sebaran (kerja/kuliah/wirausaha), dan daftar siswa kelas 12 siap lulus
     public function index(Request $request): View
     {
         $this->authorize('viewAny', Alumni::class);
@@ -131,6 +133,7 @@ class AlumniController extends Controller
             ->toJson();
     }
 
+    // Ekspor data alumni sesuai filter aktif ke file Excel (.xlsx)
     public function export(Request $request): BinaryFileResponse
     {
         $this->authorize('viewAny', Alumni::class);
@@ -143,6 +146,7 @@ class AlumniController extends Controller
         return Excel::download(new AlumniExport($alumnis), 'tracer-study-alumni-sukasari1-' . now()->format('Y-m-d') . '.xlsx');
     }
 
+    // Cetak laporan rekap tracer study alumni dalam format PDF landscape
     public function pdf(Request $request)
     {
         $this->authorize('viewAny', Alumni::class);
@@ -166,6 +170,7 @@ class AlumniController extends Controller
             ->download('laporan-alumni-sukasari1-' . now()->format('Y-m-d') . '.pdf');
     }
 
+    // Tampilkan form tambah data alumni manual
     public function create(): View
     {
         $this->authorize('create', Alumni::class);
@@ -181,6 +186,7 @@ class AlumniController extends Controller
         ]);
     }
 
+    // Simpan data alumni baru beserta tracer_token acak 32 karakter untuk link update mandiri
     public function store(AlumniRequest $request): RedirectResponse
     {
         $this->authorize('create', Alumni::class);
@@ -198,6 +204,7 @@ class AlumniController extends Controller
             ->with('success', "Data alumni {$alumni->nama} berhasil disimpan.");
     }
 
+    // Tampilkan form edit data alumni
     public function edit(Alumni $alumni): View
     {
         $this->authorize('update', $alumni);
@@ -210,6 +217,7 @@ class AlumniController extends Controller
         ]);
     }
 
+    // Perbarui data alumni (kosongkan topik_mentoring otomatis jika bukan mentor)
     public function update(AlumniRequest $request, Alumni $alumni): RedirectResponse
     {
         $this->authorize('update', $alumni);
@@ -227,6 +235,7 @@ class AlumniController extends Controller
             ->with('success', "Data alumni {$alumni->nama} berhasil diperbarui.");
     }
 
+    // Hapus data alumni dari direktori dan catat ke ActivityLog
     public function destroy(Alumni $alumni): RedirectResponse
     {
         $this->authorize('delete', $alumni);
@@ -239,9 +248,8 @@ class AlumniController extends Controller
             ->with('success', "Alumni {$nama} berhasil dihapus.");
     }
 
-    /**
-     * Proses Kelulusan Siswa Kelas 12 ke Alumni (Batch Graduation)
-     */
+    // Luluskan siswa kelas 12 secara massal dalam DB::transaction:
+    // salin data siswa ke tabel alumnis, buat tracer_token unik, dan nonaktifkan akun siswa bila dicentang
     public function graduate(Request $request): RedirectResponse
     {
         $this->authorize('create', Alumni::class);

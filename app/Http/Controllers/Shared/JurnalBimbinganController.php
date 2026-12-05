@@ -17,10 +17,13 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
+// Controller jurnal bimbingan & konseling siswa (Admin & Guru Pembimbing)
+// Guru hanya melihat jurnal buatannya sendiri, sedangkan Admin bisa melihat semua; mendukung cetak PDF per siswa
 class JurnalBimbinganController extends Controller
 {
     use ResolvesPanel;
 
+    // Query dasar: batasi hanya milik guru yang login jika bukan admin
     private function baseQuery(Request $request)
     {
         $user = $request->user();
@@ -28,6 +31,7 @@ class JurnalBimbinganController extends Controller
             ->when(!$user->isAdmin(), fn ($q) => $q->where('guru_id', $user->id));
     }
 
+    // Tampilkan halaman daftar jurnal beserta statistik status (dalam pembinaan / selesai)
     public function index(Request $request): View
     {
         $this->authorize('viewAny', JurnalBimbingan::class);
@@ -92,6 +96,7 @@ class JurnalBimbinganController extends Controller
             ->toJson();
     }
 
+    // Tampilkan form buat catatan jurnal bimbingan baru
     public function create(): View
     {
         $this->authorize('create', JurnalBimbingan::class);
@@ -104,6 +109,7 @@ class JurnalBimbinganController extends Controller
         ]);
     }
 
+    // Simpan jurnal bimbingan baru (guru_id otomatis diisi ID user yang login)
     public function store(JurnalRequest $request): RedirectResponse
     {
         $this->authorize('create', JurnalBimbingan::class);
@@ -118,6 +124,7 @@ class JurnalBimbinganController extends Controller
             ->with('success', 'Jurnal bimbingan berhasil dicatat.');
     }
 
+    // Tampilkan halaman detail satu catatan jurnal bimbingan
     public function show(JurnalBimbingan $jurnal): View
     {
         $this->authorize('view', $jurnal);
@@ -128,6 +135,7 @@ class JurnalBimbinganController extends Controller
         ]);
     }
 
+    // Tampilkan form edit jurnal bimbingan terpilih
     public function edit(JurnalBimbingan $jurnal): View
     {
         $this->authorize('update', $jurnal);
@@ -140,6 +148,7 @@ class JurnalBimbinganController extends Controller
         ]);
     }
 
+    // Simpan perubahan isi/status/privasi jurnal bimbingan
     public function update(JurnalRequest $request, JurnalBimbingan $jurnal): RedirectResponse
     {
         $this->authorize('update', $jurnal);
@@ -151,6 +160,7 @@ class JurnalBimbinganController extends Controller
             ->with('success', 'Jurnal bimbingan berhasil diperbarui.');
     }
 
+    // Hapus catatan jurnal bimbingan dan simpan jejaknya ke ActivityLog
     public function destroy(JurnalBimbingan $jurnal): RedirectResponse
     {
         $this->authorize('delete', $jurnal);
@@ -163,6 +173,7 @@ class JurnalBimbinganController extends Controller
             ->with('success', 'Jurnal bimbingan berhasil dihapus.');
     }
 
+    // Cetak seluruh riwayat jurnal bimbingan milik satu siswa dalam format PDF (DomPDF)
     public function pdfSiswa(Request $request, User $siswa)
     {
         abort_unless($siswa->isSiswa(), 404);

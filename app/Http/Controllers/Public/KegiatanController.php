@@ -10,12 +10,14 @@ use App\Services\PublicPortalService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+// Controller Portal Publik Kegiatan: daftar agenda kegiatan rayon dan halaman detail kegiatan berdasarkan slug
 class KegiatanController extends Controller
 {
     public function __construct(private readonly PublicPortalService $portal)
     {
     }
 
+    // Tampilkan daftar kegiatan rayon dengan filter kategori, status, dan pencarian
     public function index(Request $request): View
     {
         $rayon = $this->portal->rayon();
@@ -57,6 +59,7 @@ class KegiatanController extends Controller
         ]);
     }
 
+    // Tampilkan halaman detail satu kegiatan berdasarkan slug, daftar peserta hadir, galeri, dan 3 kegiatan lainnya
     public function show(string $slug): View
     {
         $rayon = $this->portal->rayon();

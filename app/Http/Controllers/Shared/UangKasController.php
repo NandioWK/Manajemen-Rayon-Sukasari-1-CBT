@@ -18,12 +18,15 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Yajra\DataTables\Facades\DataTables;
 
+// Controller kelola transaksi uang kas rayon (Admin, Guru, dan Bendahara/Pengurus)
+// Semua simpan/ubah/hapus didelegasikan ke KasService supaya saldo_kas di tabel rayons selalu sinkron
 class UangKasController extends Controller
 {
     use ResolvesPanel;
 
     public function __construct(private readonly KasService $kasService) {}
 
+    // Tampilkan ringkasan total masuk, total keluar, saldo kas, serta tabel riwayat transaksi
     public function index(Request $request): View
     {
         $this->authorize('viewAny', UangKas::class);
@@ -51,6 +54,7 @@ class UangKasController extends Controller
         ]);
     }
 
+    // Endpoint DataTables daftar transaksi kas dengan filter tipe (masuk/keluar), kategori, dan tanggal
     public function data(Request $request): JsonResponse
     {
         $this->authorize('viewAny', UangKas::class);
@@ -89,6 +93,7 @@ class UangKasController extends Controller
             ->toJson();
     }
 
+    // Tampilkan form catat transaksi kas baru
     public function create(): View
     {
         $this->authorize('create', UangKas::class);
@@ -102,6 +107,7 @@ class UangKasController extends Controller
         ]);
     }
 
+    // Simpan transaksi kas lewat KasService (otomatis hitung ulang rayons.saldo_kas dalam transaksi DB)
     public function store(UangKasRequest $request): RedirectResponse
     {
         $this->authorize('create', UangKas::class);
@@ -116,6 +122,7 @@ class UangKasController extends Controller
             ->with('success', 'Transaksi kas berhasil dicatat.');
     }
 
+    // Tampilkan form edit transaksi kas terpilih
     public function edit(UangKas $kas): View
     {
         $this->authorize('update', $kas);
@@ -129,6 +136,7 @@ class UangKasController extends Controller
         ]);
     }
 
+    // Perbarui transaksi kas dan sinkronkan ulang saldo kas rayon lewat KasService
     public function update(UangKasRequest $request, UangKas $kas): RedirectResponse
     {
         $this->authorize('update', $kas);
@@ -140,6 +148,7 @@ class UangKasController extends Controller
             ->with('success', 'Transaksi kas berhasil diperbarui.');
     }
 
+    // Hapus transaksi kas beserta bukti struknya dan hitung ulang saldo kas rayon
     public function destroy(UangKas $kas): RedirectResponse
     {
         $this->authorize('delete', $kas);

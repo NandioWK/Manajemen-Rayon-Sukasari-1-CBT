@@ -29,7 +29,7 @@
         {{-- Profile Info --}}
         <x-card class="space-y-4">
             <div class="flex items-center gap-3">
-                <div class="grid size-14 place-items-center rounded-2xl bg-teal-100 font-bold text-xl text-teal-800 dark:bg-teal-950 dark:text-teal-300">
+                <div class="grid size-14 place-items-center rounded-lg bg-teal-100 font-bold text-xl text-teal-800 dark:bg-teal-950 dark:text-teal-300">
                     {{ strtoupper(substr($talenta->user?->name ?? '?', 0, 1)) }}
                 </div>
                 <div>

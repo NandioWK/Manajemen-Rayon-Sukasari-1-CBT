@@ -9,7 +9,7 @@
         </div>
         <div class="flex items-center gap-2">
             <button type="button" @click="$dispatch('open-modal', 'modal-upload-sertifikat')"
-                    class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-soft transition hover:opacity-95 hover:-translate-y-0.5">
+                    class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-soft transition hover:opacity-95 ">
                 <i data-lucide="plus-circle" class="size-4"></i>
                 <span>Unggah Sertifikat Baru</span>
             </button>
@@ -28,7 +28,7 @@
     <x-card title="Koleksi Sertifikat Saya" subtitle="Sertifikat yang diverifikasi akan otomatis tampil di halaman profil talenta Anda" :padding="false">
         @if ($sertifikats->isEmpty())
             <div class="py-14 text-center">
-                <div class="mx-auto grid size-12 place-items-center rounded-2xl bg-teal-50 text-teal-600 dark:bg-teal-950 dark:text-teal-400">
+                <div class="mx-auto grid size-12 place-items-center rounded-lg bg-teal-50 text-teal-600 dark:bg-teal-950 dark:text-teal-400">
                     <i data-lucide="award" class="size-6"></i>
                 </div>
                 <h3 class="font-display mt-4 text-base font-bold text-slate-900 dark:text-white">Belum ada sertifikat yang diunggah</h3>
@@ -44,7 +44,7 @@
                 @foreach ($sertifikats as $s)
                     <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition">
                         <div class="flex items-start gap-4 min-w-0">
-                            <div class="grid size-12 shrink-0 place-items-center rounded-2xl bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
+                            <div class="grid size-12 shrink-0 place-items-center rounded-lg bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
                                 <i data-lucide="award" class="size-6"></i>
                             </div>
                             <div class="min-w-0 flex-1">

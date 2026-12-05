@@ -13,10 +13,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
+// Controller galeri dokumentasi foto rayon: lihat koleksi foto, multi-upload per kegiatan, dan hapus foto
 class GaleriController extends Controller
 {
     use ResolvesPanel;
 
+    // Tampilkan grid foto galeri dengan filter berdasarkan kegiatan rayon
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -46,6 +48,7 @@ class GaleriController extends Controller
         ]);
     }
 
+    // Simpan multi-upload foto ke storage/app/public/galeri dan catat masing-masing ke tabel galeris
     public function store(Request $request): RedirectResponse
     {
         $this->authorize('create', Galeri::class);
@@ -84,6 +87,7 @@ class GaleriController extends Controller
             ->with('success', "{$count} foto berhasil diunggah ke Galeri Rayon Sukasari 1.");
     }
 
+    // Hapus file fisik foto dari storage public lalu hapus record-nya di database
     public function destroy(Galeri $galeri): RedirectResponse
     {
         $this->authorize('delete', $galeri);

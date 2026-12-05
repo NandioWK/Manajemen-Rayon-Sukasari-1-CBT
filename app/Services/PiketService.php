@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
+// Service untuk generate jadwal piket mingguan, pelaporan kegiatan siswa, dan validasi oleh guru/koordinator
 class PiketService
 {
     public const KATEGORI_TIDAK_PIKET = 'Tidak piket';
@@ -20,12 +21,8 @@ class PiketService
         private readonly PoinService $poin,
     ) {}
 
-    /**
-     * Generator jadwal otomatis dengan rotasi adil:
-     * siswa yang paling jarang piket (riwayat terbanyak sedikit) diprioritaskan, lalu dibagi rata ke Senin-Jumat.
-     *
-     * @return int jumlah jadwal baru
-     */
+    // Generate jadwal piket mingguan secara adil:
+    // urutkan siswa yang paling sedikit riwayat piketnya, lalu bagi merata ke Senin-Jumat dan tiap area piket
     public function generateMinggu(int $rayonId, Carbon $mingguMulai): int
     {
         $areas = AreaPiket::withoutGlobalScopes()->where('rayon_id', $rayonId)->pluck('id')->values();
@@ -34,8 +31,10 @@ class PiketService
             return 0;
         }
 
+        // Ambil siswa yang sudah punya jadwal di minggu ini supaya tidak dobel
         $sudah = JadwalPiket::whereDate('week_start', $mingguMulai)->pluck('user_id');
 
+        // Urutkan berdasarkan jumlah piket paling sedikit, lalu acak jika jumlahnya sama
         $siswas = User::siswa()->active()->where('rayon_id', $rayonId)
             ->whereNotIn('id', $sudah)
             ->withCount('jadwalPikets')
@@ -46,6 +45,7 @@ class PiketService
         $hari = Hari::cases();
         $dibuat = 0;
 
+        // Simpan semua jadwal baru sekaligus dalam satu transaksi
         DB::transaction(function () use ($siswas, $areas, $hari, $mingguMulai, &$dibuat) {
             foreach ($siswas->values() as $i => $siswa) {
                 JadwalPiket::create([
@@ -62,10 +62,8 @@ class PiketService
         return $dibuat;
     }
 
-    /**
-     * Siswa melaporkan kegiatan piket yang sudah dilakukan (tanpa foto/validasi foto).
-     * Status langsung ditandai Sudah Piket (1).
-     */
+    // Siswa melaporkan kegiatan piket yang sudah dikerjakan (checklist tugas 5R + catatan)
+    // Status langsung diubah menjadi 1 (Sudah Piket)
     public function laporkanKegiatan(JadwalPiket $jadwal, array $tugasSelesai = [], ?string $catatanKegiatan = null): JadwalPiket
     {
         if ($jadwal->proof_file) {
@@ -89,12 +87,13 @@ class PiketService
         return $jadwal;
     }
 
-    /** Alias kompatibilitas bila masih dipanggil dengan file. */
+    // Alias lama kalau masih ada pemanggilan upload dengan file
     public function upload(JadwalPiket $jadwal, UploadedFile $foto): JadwalPiket
     {
         return $this->laporkanKegiatan($jadwal, ['Piket area selesai'], 'Dilaporkan');
     }
 
+    // Guru/Koordinator menandai jadwal piket sudah selesai (status = 1) dan kirim notifikasi ke siswa
     public function setujui(JadwalPiket $jadwal, User $guru): JadwalPiket
     {
         $jadwal->update([
@@ -114,9 +113,8 @@ class PiketService
         return $jadwal;
     }
 
-    /**
-     * Transaksi (c): tandai siswa tidak melaksanakan piket -> status 2 + poin otomatis berkurang + notifikasi.
-     */
+    // Guru/Koordinator menandai siswa tidak piket:
+    // status diubah jadi 2 (Ditolak/Tidak Piket) dan otomatis potong poin kedisiplinan dalam 1 transaksi
     public function tolak(JadwalPiket $jadwal, User $guru, string $alasan): JadwalPiket
     {
         return DB::transaction(function () use ($jadwal, $guru, $alasan) {
@@ -129,6 +127,7 @@ class PiketService
 
             $kategori = $this->poin->kategori(self::KATEGORI_TIDAK_PIKET);
 
+            // Potong poin default -10 (atau sesuai kategori di master data) dan kirim notifikasi
             $this->poin->record(
                 $jadwal->user,
                 'Tidak melaksanakan piket',

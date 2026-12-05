@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// Model jurnal konseling/bimbingan antara siswa (user_id) dan guru pembimbing (guru_id); mendukung flag is_private
 class JurnalBimbingan extends Model
 {
     protected $table = 'jurnal_bimbingans';

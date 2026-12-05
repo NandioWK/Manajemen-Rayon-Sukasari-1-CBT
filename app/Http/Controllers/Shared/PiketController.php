@@ -17,13 +17,15 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Jadwal & Rekap Piket 5R (admin, guru, & pengurus piket/inti). */
+// Controller jadwal & validasi piket 5R (dipakai oleh Admin, Guru Pembimbing, dan Koordinator Piket)
+// Alur utama: lihat rekap per hari/tab -> generate jadwal otomatis -> setujui/tolak piket -> pindah hari (drag-and-drop)
 class PiketController extends Controller
 {
     use ResolvesPanel;
 
     public function __construct(private readonly PiketService $service) {}
 
+    // Tampilkan dashboard manajemen piket mingguan beserta hitungan badge tiap tab (hari ini, selesai, belum, ditolak)
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -97,6 +99,7 @@ class PiketController extends Controller
         ]);
     }
 
+    // Setujui / tandai siswa Sudah Piket lewat PiketService lalu catat di log aktivitas
     public function approve(JadwalPiket $jadwal, Request $request): RedirectResponse
     {
         $this->authorize('validate', $jadwal);
@@ -108,6 +111,7 @@ class PiketController extends Controller
         return back()->with('success', "{$jadwal->user->name} berhasil ditandai Sudah Piket.");
     }
 
+    // Tandai siswa Tidak Piket dengan alasan: PiketService otomatis kurangi poin dan kirim notifikasi
     public function reject(RejectPiketRequest $request, JadwalPiket $jadwal): RedirectResponse
     {
         $this->authorize('validate', $jadwal);
@@ -119,6 +123,7 @@ class PiketController extends Controller
         return back()->with('success', "{$jadwal->user->name} dicatat Tidak Piket dan poin kedisiplinan dikurangi otomatis.");
     }
 
+    // Generate jadwal piket mingguan secara otomatis untuk semua siswa aktif yang belum terjadwal
     public function generate(Request $request): RedirectResponse
     {
         $user = $request->user();
@@ -137,7 +142,7 @@ class PiketController extends Controller
                 : 'Tidak ada jadwal baru: semua siswa sudah terjadwal atau area piket belum diatur.');
     }
 
-    /** Drag-and-drop: pindahkan jadwal ke hari lain (khusus admin & guru pembimbing). */
+    // Endpoint AJAX drag-and-drop: pindahkan jadwal piket yang masih pending ke hari lain (Senin-Jumat)
     public function move(Request $request, JadwalPiket $jadwal): JsonResponse
     {
         abort_unless($request->user()->isAdmin() || $request->user()->isGuru(), 403);

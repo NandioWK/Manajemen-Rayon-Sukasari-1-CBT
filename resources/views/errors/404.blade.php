@@ -1,7 +1,7 @@
 <x-layouts.base title="404 · Tidak Ditemukan">
     <div class="grid min-h-screen place-items-center px-6">
         <div class="max-w-md text-center">
-            <div class="mx-auto mb-6 grid size-20 place-items-center rounded-3xl bg-brand-50 text-brand-500 dark:bg-slate-800">
+            <div class="mx-auto mb-6 grid size-20 place-items-center rounded-lg bg-brand-50 text-brand-500 dark:bg-slate-800">
                 <i data-lucide="map-pin-off" class="size-10"></i>
             </div>
             <p class="font-display text-6xl font-extrabold text-brand dark:text-white">404</p>
